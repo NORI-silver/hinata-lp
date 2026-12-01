@@ -30,6 +30,7 @@
 - 構造化データ：WebApplication と FAQPage（`index.html` の `ld+json`。FAQ本文と同じ内容にそろえる）。
 - ページを足したら `sitemap.xml` に追加し lastmod を更新する。
 - アクセス解析（GA4）は全ページの `<head>` で2つに送る（2026-11-03 Nori）：`G-ZYX17VBTWB`＝shiokonbu.com 総合（プロパティ 292677591、全サブドメイン共通。消さない）と `G-QMEKFM72CG`＝hinata 単体（SHIOKONBU アカウントの hinata.shiokonbu.com プロパティ、2026-11-03 作成。以前の G-WH8048D4E6 は持ち主不明のため置き換え）。新しいページも `index.html` と同じ2行の `gtag("config", …)` にする。
+- クリックの計測は全ページ共通の `/track.js`（2026-12-01 Nori「計測入れて」）。`gtag("config", …)` の行のすぐ下で `<script src="/track.js" defer></script>` を読み込む。イベント：`outbound_click`（外部リンク・link_kind で種類）・`lead_click`（紹介・広告・見積・買取の店＝収益につながるリンク。キーイベント）・`tel_click`・`cta_click`（記事→診断）。診断は `use_tool`（使い始め）・`diag_done`（結果が出た。キーイベント）。紹介料のあるリンクには `rel="sponsored"` か `data-link="ad"`、遺品整理の見積は `data-link="ihin"` をつける（つければ lead_click になる）。送るのはリンク先のドメインと種類だけで、入力内容・品目は送らない。
 - 変更したら `python3 tools/seo_check.py .` を実行し、NG を0にしてから PR を出す（PR ごとに GitHub Actions でも自動で走る）。
 - SEOの改善は **批判役を立てて** 進める（2026-10-31 Nori）。案を別のエージェントに批判させ、残った案だけ実装し、実装後の差分ももう一度批判させてから PR。手順は `docs/seo-playbook.md`。
 - 定期のSEO作業（週2回、Claude）の手順は `docs/seo-playbook.md`、記録は `docs/seo-log.md`。
