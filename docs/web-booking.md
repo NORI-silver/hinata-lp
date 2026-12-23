@@ -97,7 +97,7 @@
 | [和泉市](/guide/izumi/) | ◯ だれでも | — | — |  | 1回6点まで |
 | [出雲市](/guide/izumo/) | × 電話など | — | — |  | 申し込みは電話のみ |
 | [上越市](/guide/joetsu/) | × 電話など | — | — |  | 市の粗大ごみ収集なし（持ち込みか許可業者） |
-| [門真市](/guide/kadoma/) | ◯ だれでも | https://www.city.kadoma.osaka.jp/kurashi/gomi/9/5/22408.html | 独自 |  |  |
+| [門真市](/guide/kadoma/) | △ 条件つき | https://www.city.kadoma.osaka.jp/kurashi/gomi/9/5/22408.html | 独自 |  | インターネット受付は、2021年4月以降に電話で申し込んで収集してもらい、氏名・住所・電話番号が変わっていない人だけ。初めての人は電話で |
 | [鹿児島市](/guide/kagoshima/) | ◯ だれでも | https://sodaigomi-city-kagoshima.jp/kagoshima/Web/login | 独自 |  | 初めての人・住所を変えた人は仮受付になり、市から確認の連絡が来ることがあります |
 | [各務原市](/guide/kakamigahara/) | × 電話など | — | — |  | 申し込みは要らない。月1回の「分別して出すごみ」の日にステーションへ無料で出すか、北清掃センターへ持ち込む |
 | [掛川市](/guide/kakegawa/) | × 電話など | — | — |  | 市の戸別収集なし（持ち込みか許可業者） |
@@ -182,7 +182,7 @@
 | [名古屋市](/guide/nagoya/) | ◯ だれでも | https://www.nagoya-sodaigomi.jp/eco/view/nagoya/top.html | /eco/view/ 形式 |  |  |
 | [那覇市](/guide/naha/) | ◯ だれでも | https://www.naha-sodaigomi.com/ | 独自 |  |  |
 | [中野区](/guide/nakano/) | ◯ だれでも | https://www2.sodai-web.jp/nakano/index.html | sodai-web.jp |  |  |
-| [奈良市](/guide/nara/) | △ 条件つき | https://www.city.nara.lg.jp/site/gomi-syusyu/121812.html | 独自 |  | インターネット受付は、2年以内に電話で申し込んだことがあり、氏名・町名・電話番号が一致する人だけ。キャンセルは電話だけ |
+| [奈良市](/guide/nara/) | ◯ だれでも | https://www.city.nara.lg.jp/site/gomi-syusyu/121812.html | 独自 |  | 2026年12月4日から初めての人もネットで申し込めます。初めての人などは収集日の10日前（土日・年末年始を除く）の15時まで |
 | [習志野市](/guide/narashino/) | ◯ だれでも | https://s-kantan.jp/city-narashino-chiba-u/offer/offerList_detail.action?tempSeq=1335 | 独自 |  | 受付が済んだあとの変更・取り消しは電話 |
 | [成田市](/guide/narita/) | × 電話など | — | — |  | 申し込みは電話のみ |
 | [那須塩原市](/guide/nasushiobara/) | △ 条件つき | https://lgpos.task-asp.net/cu/092134/ea/residents/portal/home | task-asp.net（フォーム） |  | ネット申請（どこでも窓口）は、先に電話で収集日を仮予約してから。仮予約日の2営業日前までに申請、前日までにカード・PayPayで払う。窓口申請もできる |
