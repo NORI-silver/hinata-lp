@@ -132,8 +132,45 @@ MOCHI={
  "toshima":"区の公式ページに記載が見当たらない（ごみ減量推進課 03-3981-1320 に問い合わせ）",
  "yokohama":"市内4か所の自己搬入ヤードへ（要申込・ネットは当日15時まで）。手数料は収集と同じで、先にシールを買っておく",
 }
+# 年末年始：地域記事の持ち込みの節から、年末年始の休み・混雑・臨時の受け付けを書いた文を集める（新しい事実は足さない）
+def _nen(k):
+    t=open(os.path.join(CD,k+".html"),encoding="utf-8").read()
+    out=[]
+    for h,b in re.findall(r'(?s)<h2[^>]*>(.*?)</h2>(.*?)(?=<h2|\Z)',t):
+        if not re.search(r'持ち込|持込|搬入',h): continue
+        s=re.sub(r'<[^>]+>','',b)
+        for x in re.split(r'(?<=。)|\n',s):
+            x=x.strip()
+            if not x or x.startswith("出典") or "資源物" in x or "電話" in x or re.search(r'\d{2,4}-\d{2,4}-\d{3,4}',x): continue
+            rng=re.search(r'(12月\d+日|1月\d+日)〜1月\d+日',x)
+            if rng or (re.search(r'年末',x) and re.search(r'混|予約|受け付け|受け入れ|案内|休|除',x)) or re.search(r'12月\d+日(（[^）]*）)?(・\d+日)?(は|に|にも|、)',x) and re.search(r'受け付け|受け入れ|臨時|午前',x):
+                # かっこの片方だけ残った断片をととのえる
+                if x.startswith("）"): x=x[1:]
+                while x.count("）")>x.count("（"): x=x[::-1].replace("）","",1)[::-1]
+                if x.count("（")>x.count("）"): x=x.rstrip("。")+"）。"
+                if x not in out: out.append(x)
+    # 休みの期間を書いた文が2つ以上あるのは、施設が2つ以上ある市区。並べると食い違って読めるのでまとめる
+    rs=[x for x in out if re.search(r'(12月\d+日|1月\d+日)〜1月\d+日',x) and not re.search(r'混',x)]
+    if len(rs)>1:
+        ds=list(dict.fromkeys(m.group(0) for x in rs for m in re.finditer(r'(12月\d+日|1月\d+日)〜1月\d+日',x)))
+        out=["施設が複数あり、"+"・".join(ds)+"などが休み（施設ごとの曜日・時間は記事で確認）。"]+[x for x in out if x not in rs]
+    return out
+NEN={k:_nen(k) for k in ORDER}
+NEN={k:v for k,v in NEN.items() if v}
 # 要点も辞書もない市は、記事の出典で確かめてもらう（新しい市を足したときに止まらないように）
 FALLBACK="記事と市区の公式ページで確認"
+def _nenrows():
+    rs=[r for r in RORDER if any(REGION[k]==r for k in NEN)]
+    return "".join(f'    <h3>{r}</h3>\n    <table class="cmp"><thead><tr><th scope="col">市区</th><th scope="col">年末年始の休み・混雑（記事の確認日の時点）</th></tr></thead><tbody>'+"".join(cityrow(k,"<br>".join(NEN[k])) for k in ORDER if REGION[k]==r and k in NEN)+'</tbody></table>\n' for r in rs)
+nen_body=f'''    <h2 id="nenmatsu">年末年始に粗大ごみを持ち込むとき</h2>
+    <p>年末は大掃除や引越しで施設が混み合います。多くの施設は<b>年末年始（12月29日〜1月3日や12月31日〜1月3日など）は休み</b>で、休みの前は1時間以上待つ施設もあります（成田市・入間市など）。</p>
+    <ul>
+      <li><b>休みの日は施設ごとに違います</b>：12月29日から休む施設、12月31日から休む施設、1月4日まで休む施設などがあります。年末は午前だけ開く施設や、臨時に受け付ける日を設ける市もあります。</li>
+      <li><b>年末は予約が要る施設もあります</b>：ふだんは予約なしでも、年末・連休だけ予約制にする施設があります（掛川市・平塚市・佐賀市など）。</li>
+      <li><b>収集の申し込みの電話も年末年始は休むことがあります</b>：たとえば鹿児島市の受付窓口は12月29日〜1月3日が休みです。</li>
+    </ul>
+    <p>下の表は、{len(NEN)}市区の記事に書いてある年末年始の休みと混雑を、記事を確かめた日の時点のまま集めたものです。その年の日程は、市区の広報（12月号）や公式ページで必ず確かめてください。施設が2つ以上ある市区は、どの施設の決まりかを記事で確かめてください。</p>
+{_nenrows()}'''
 rows=regtables(lambda k:pt(k).get("持ち込み") or MOCHI.get(k,FALLBACK),f"持ち込み（{CHECK}確認）","m")
 mochi_body=f'''    <h2>粗大ごみの持ち込みとは</h2>
     <p>粗大ごみを自分の車で市区の施設へ運んで出す方法です。収集の予約が先まで埋まっているときや、引越しまで日がないときに使えます。予約がいらない市（札幌市・相模原市・北九州市・広島市など）や、収集より安い区（板橋区・葛飾区は半額、江戸川区は自転車が収集900円に対し持ち込み400円）もあります。</p>
@@ -180,6 +217,7 @@ mochi_body=f'''    <h2>粗大ごみの持ち込みとは</h2>
     <p>家電4品目（エアコン・テレビ・冷蔵庫と冷凍庫・洗濯機と衣類乾燥機）は、市区の施設には持ち込めません。家電リサイクル券を買って指定引取場所へ運びます（<a href="/guide/kaden/">家電リサイクル券の買い方</a>）。</p>
     <p>持ち込めるのは、その市区に住む人の家のごみを本人が運ぶ場合だけです。家のごみを代わりに運べるのは市区の許可業者だけで、「無料で回収します」という巡回の業者に頼むのはやめましょう（<a href="/guide/scam/">ぼったくりの実例と見分け方</a>）。</p>
 
+{nen_body}
     <h2>市区ごとの持ち込み先</h2>
     <p>市区名を押すと、その市区の記事（申し込み・料金・家電・買取店）が開きます。施設の住所・受付時間・最新の料金は、記事の出典から市区の公式ページで確かめてください。</p>
     {rows}
@@ -190,6 +228,8 @@ mochi_body=f'''    <h2>粗大ごみの持ち込みとは</h2>
     <p>市区で大きく違います。無料（足立区・岡山市）、収集の半額（板橋区・葛飾区）、品目ごとに処理券を先に買う（横浜市・岐阜市など）、重さで現金払い（新潟市は10kgごとに100円、名古屋市は270円、八王子市は350円）などです。</p>
     <h3>リサイクルセンターやクリーンセンターは市の施設？</h3>
     <p>基本は市区町村の施設ですが、近くの市町村でつくる組合（一部事務組合など）の施設のこともあります。どちらの場合も、持ち込める人・予約・料金はお住まいの市区の案内で確かめます。</p>
+    <h3>年末年始も持ち込める？</h3>
+    <p>多くの施設は年末年始（12月29日〜1月3日ごろ）が休みで、休みの前はとても混みます。年末だけ予約制になる施設や、臨時に開く日がある市もあるので、その年の日程を市区の広報や公式ページで確かめてください（<a href="#nenmatsu">年末年始に持ち込むとき</a>）。</p>
     <h3>何を持っていけばいい？</h3>
     <p>運転免許証などの本人確認書類を求める市区が多いです。処理券で払う市区は、申し込んだ分の処理券を貼って持って行きます。現金だけの施設もあります。</p>
     <h3>冷蔵庫やテレビも持ち込める？</h3>
@@ -478,12 +518,14 @@ for u,b,sp,title,desc,name,h1,body in item_cards:
     page(u,title,desc,f"{name}の捨て方",h1,f"{name}を粗大ごみで出すときの料金を市区ごとに比べ、持ち込み・買取など、ほかの手放し方もまとめました。",body)
 
 # 一覧ページのカードと ItemList、sitemap
+# /guide/ihin/ は手書きのページなので、カードだけ先頭に置く（sitemap・ItemList は手で管理）
+IHIN_CARD='<a class="card" href="/guide/ihin/"><b>遺品整理・生前整理を自分でする手順</b><span>実家の片付けで一度にたくさん出るごみの決まりと、業者の見積の取り方。</span></a>'
 TOPIC=[("/guide/mochikomi/","粗大ごみの持ち込み","予約・料金・持ち物と、市区ごとの持込先。","粗大ごみの持ち込み"),
        ("/guide/shoriken/","処理券（シール）の買い方・貼り方","コンビニなどの取扱所と、市区ごとの料金と払い方。","粗大ごみ処理券（シール）の買い方・貼り方"),
        ("/guide/size/","粗大ごみとは（何cmから？）","市区ごとの大きさの基準を比較。","粗大ごみとは（大きさの基準）"),
        ("/guide/kaden/","家電リサイクル券の買い方（郵便局）","券の書き方・払込手数料と、指定引取場所への持ち込み方。","家電リサイクル券の買い方と指定引取場所")]+[(u,b,sp,t.split("｜")[0]) for u,b,sp,t,*_ in item_cards]
 p=os.path.join(ROOT,"guide/index.html"); g=open(p,encoding="utf-8").read()
-sec='    <!-- topic:start -->\n    <h2 id="topic" style="font-size:20px;margin:40px 0 12px">テーマ別・品目別の出し方</h2>\n    <div class="cards">'+"".join(f'<a class="card" href="{u}"><b>{b}</b><span>{sp}</span></a>' for u,b,sp,_ in TOPIC)+'</div>\n    <!-- topic:end -->\n'
+sec='    <!-- topic:start -->\n    <h2 id="topic" style="font-size:20px;margin:40px 0 12px">テーマ別・品目別の出し方</h2>\n    <div class="cards">'+IHIN_CARD+"".join(f'<a class="card" href="{u}"><b>{b}</b><span>{sp}</span></a>' for u,b,sp,_ in TOPIC)+'</div>\n    <!-- topic:end -->\n'
 if "<!-- topic:start -->" in g: g=re.sub(r"    <!-- topic:start -->.*?<!-- topic:end -->\n",sec,g,flags=re.S)
 else: g=g.replace("    <!-- area:start -->",sec+"    <!-- area:start -->",1)
 m=re.search(r'(<script type="application/ld\+json">\n)(\{"@context": "https://schema.org", "@type": "ItemList".*?)(\n</script>)',g,re.S)
