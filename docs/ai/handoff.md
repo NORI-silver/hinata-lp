@@ -4,6 +4,7 @@
 形：`日付 / AI / やったこと / PR / 残り・次の人へ`
 
 - 2026-12-23 / Claude / 全ページに Google AdSense 自動広告（ca-pub-7369460244267216）と ads.txt を追加、/about/ に広告の配信と Cookie の説明 / 本PR / アドセンス管理画面で hinata.shiokonbu.com を追加・審査（Nori のログインが必要）
+- 2026-12-23 / Claude / コアアップデート後のテコ入れ①：#96（申し込みの見出し）を main に載せ直し / 本PR / 地域記事の生成物に手で入れた欄（千葉市の見積導線 #99、あわせて読みたいの /guide/ihin/ カード #100）が gencity.py に無いので、生成し直すと消える。次の定型文PRで gencity.py に移す
 - 2026-12-01 / Claude / 全ページに /track.js（外部リンク・収益リンク lead_click・電話・記事→診断のクリック計測）を追加 / 本PR / GA4 で lead_click と diag_done をキーイベントにする（Nori）。アフィリのリンクには rel="sponsored" か data-link="ihin" をつける
 
 - 2026-11-30 / Claude / 習志野市の切れたリンク（hikkoshi.html）を市のFAQ clean9_1.html に替え、本文をFAQの言い方に合わせた。/guide/ihin/ の表に習志野市を戻した / このPR / —
