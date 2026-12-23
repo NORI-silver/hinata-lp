@@ -209,6 +209,8 @@ DESC={
  "kawaguchi":"川口市の粗大ごみは、ソファ・たんす・自転車・ふつうのベッドなどほとんどが1点310円。スプリング入りマットレスは3,720円、電動ベッドは7,750円。品目別の表、申し込み、鳩ヶ谷衛生センターへの持ち込みも公式ページをもとにまとめました。",
 }
 for _k in TITLE: C[_k]=(C[_k][0],TITLE[_k],DESC.get(_k,C[_k][2]))
+# 「間に合わないとき」の下に置く市区ごとの欄（千葉市：市が案内する許可業者の見積への導線、PR #99）
+EXTRA_LATE={"chiba":'<div class="point" id="chiba-move-quote">\n      <b>千葉市の引越しで、回収も持ち込みも間に合わない方へ</b>\n      <p>引越しで一度に多くのごみが出るときは、千葉市の許可業者に有料で頼める場合があります。退去日までに回収できるか、運び出しを含む総額はいくらかを依頼前に確認してください。</p>\n      <p><a href="https://dustalk.com/" data-link="quote" target="_blank" rel="noopener noreferrer" onclick="gtag(\'event\',\'hinata_chiba_quote_click\')">許可業者の見積もりを確認する（ダストーク・外部サイト）</a></p>\n      <p>千葉市の粗大ごみ収集とは別のサービスです。このリンクから診断の入力内容や写真は渡しません。<a href="https://www.city.chiba.jp/kankyo/junkan/shushugyomu/syusyushinai.html">千葉市の案内</a></p>\n    </div>'}
 # 「引越しで間に合わないとき」の文を、予約のしくみが違う市だけ差し替える
 LATE1={
  "matsuyama":"次の申込期間（地区ごと・年6回）を市のページで確かめて、早めに申し込む",
@@ -487,13 +489,13 @@ for k,(name,title,desc) in C.items():
   <nav aria-label="パンくず"><ol class="crumb"><li><a href="/">トップ</a></li><li><a href="/guide/">粗大ごみの基礎知識</a></li><li aria-current="page">{name}の粗大ごみ</li></ol></nav>
   <header class="hero">
     <h1>{name}の粗大ごみの出し方と料金</h1>
-    <p>申し込み方法、料金と払い方、出し方、持ち込み先、家電4品目、引越しで急ぐときの方法を、{name}の公式ページをもとにまとめました。</p>
+    <p>{desc}</p>
     <p class="meta">{CK}に{name}の公式ページで確認・料金や日数は目安です（<a href="/about/">運営者と調べ方</a>）</p>
   </header>
   <article>
 '''
     body=open(os.path.join(CD,k+".html"),encoding="utf-8").read()
-    if MOVER.get(k): mv_intro=f"<p>{name}の公式ページでは、引越しや転入について次のように案内しています（{CK}確認）。最後の3つは、どの市区でも気をつけたいことです。</p>"
+    if MOVER.get(k): mv_intro=f"<p>{name}の公式ページでは、引越しや転入について次のように案内しています（{CK}確認）。</p>"
     else: mv_intro=f"<p>前の家から持ってきた家具などを{name}で粗大ごみに出すときの決まりは、{name}の公式ページには特に書かれていませんでした（{CK}確認）。{name}の家庭のごみとして申し込むので、申し込むときに「引越しで持ってきた物」と伝えて確かめると安心です。</p>"
     late1=LATE1.get(k,"予約ページをこまめに見る（キャンセルで早い日が空くことがあります）")
     lateh="市の収集では引越しに間に合わないときは" if k in NOYOYAKU else "収集の予約が引越しに間に合わないときは"
@@ -503,12 +505,8 @@ for k,(name,title,desc) in C.items():
     body+=f'''
     <h2>{name}に引っ越してきた人へ</h2>
     {mv_intro}
-    <ul>
-      {extra}
-      <li>申し込みは、住み始めてから新しい住所で。住む前に申し込めるかは受付で確かめてください。</li>
-      <li>処理券やシールは自治体ごとに別の物です。前の自治体で買った券は使えません。</li>
-      <li>段ボールや梱包材は粗大ごみではありません。{name}の分け方に従って出します。</li>
-    </ul>
+    {"<ul>"+extra+"</ul>" if extra else "<ul><li>申し込みは、住み始めてから新しい住所で。住む前に申し込めるかは受付で確かめてください。</li><li>処理券やシールは自治体ごとに別の物です。前の自治体で買った券は使えません。</li><li>段ボールや梱包材は粗大ごみではありません。"+name+"の分け方に従って出します。</li></ul>"}
+    {'<p>前の自治体の処理券は使えない、など<a href="/guide/new-home/#kyotsu">どの市区でも共通の注意</a>もあわせて確かめてください。</p>' if extra else ""}
 
     <h2>引越しで間に合わないとき</h2>
     <p>{lateh}、次の順番で考えます。</p>
@@ -519,7 +517,7 @@ for k,(name,title,desc) in C.items():
       <li>それでも無理なら新居へ運ぶ（<a href="/guide/new-home/">損しやすい理由</a>も読んでください）</li>
     </ol>
     <p>品目ごとの出し方と、ほかの市区との料金の比べ方：<a href="/guide/item/futon/">布団</a>・<a href="/guide/item/sofa/">ソファ</a>・<a href="/guide/item/bed/">マットレス・ベッド</a>・<a href="/guide/item/bicycle/">自転車</a></p>
-    <p>「無料で回収します」という巡回・チラシの業者に頼むのはやめましょう。お金を払ってごみの回収を頼めるのは、市区か、市区の許可業者だけです（家電4品目は買ったお店・買い替えるお店でも引き取れます）（<a href="/guide/scam/">ぼったくりの実例と見分け方</a>）。</p>
+{("    "+EXTRA_LATE[k]+chr(10)) if k in EXTRA_LATE else ""}    <p>「無料で回収」の巡回・チラシの業者には頼まないでください。家のごみの回収を頼めるのは、市区と市区の許可業者だけです（<a href="/guide/scam/">ぼったくりの見分け方</a>）。</p>
 
     <h2>{name}の近くのリサイクルショップ（買取）</h2>
     <p>まだ使える家具や家電は、処分代がかからず値段がつくこともあるので、出張査定・キャンセル無料をはっきり書いているチェーンの買取店に見てもらい、値段がつかなければ断って{name}の粗大ごみに切り替えます（どのお店とも提携していません）。</p>
