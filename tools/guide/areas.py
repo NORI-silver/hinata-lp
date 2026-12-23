@@ -60,12 +60,12 @@ for f in sorted(glob.glob(os.path.join(HERE, "city", "*.html"))):
     pt = re.search(r'<div class="point">(.*?)</div>', s, re.S)
     if pt:
         a["pt"] = [txt(li).split("：", 1) for li in re.findall(r"<li>(.*?)</li>", pt.group(1), re.S) if "：" in txt(li)]
-    # 「〇〇に引っ越してきた人へ」。どの地域にも同じ3行（申し込みは新しい住所で・券は自治体ごと・段ボール）は診断ページ側で出す
-    mv = re.search(r"に引っ越してきた人へ</h2>\s*<p>(.*?)</p>\s*<ul>(.*?)</ul>", g, re.S)
+    # 「〇〇に引っ越してきた人へ」。どの地域にも同じ注意（申し込みは新しい住所で・券は自治体ごと）は診断ページ側で出す（記事では /guide/new-home/#kyotsu へのリンク）
+    mv = re.search(r"に引っ越してきた人へ</h2>\s*<p>(.*?)</p>\s*(?:<ul>(.*?)</ul>)?", g, re.S)
     if mv:
         lead = safe_html(mv.group(1))
         a["mv0"] = 1 if "特に書かれていませんでした" in lead else lead
-        a["mv"] = [safe_html(x) for x in re.findall(r"<li>(.*?)</li>", mv.group(2), re.S)
+        a["mv"] = [safe_html(x) for x in re.findall(r"<li>(.*?)</li>", mv.group(2) or "", re.S)
                    if not re.match(r"(申し込みは、住み始めてから|処理券やシールは自治体ごと|段ボールや梱包材は)", txt(x))]
     # 家電4品目を市が条件つきで収集すると記事に書いた地域（広島・相模原・岡山）は、その一文を残す
     kp = re.search(r"<h2>出せない物と家電4品目</h2>.*?<p>(家電4品目は.*?)</p>", s, re.S)
