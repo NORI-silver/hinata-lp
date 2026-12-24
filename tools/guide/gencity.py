@@ -144,7 +144,7 @@ def itemlinks(body):
 OOGATA={"sapporo","kobe","kyoto","hiroshima","kumamoto","ichikawa","fujisawa","higashiosaka","chigasaki","otsu","amagasaki","nara","tottori","iwaki","odawara","kawanishi","ogaki","tomakomai","hirosaki","obihiro","omuta","ebetsu","ikoma","hatsukaichi","niihama","komatsu"}
 # 申し込み制の収集がない市（「収集の予約が」と書かない）
 NOYOYAKU={"fujimino","fukaya","yaizu","fujieda","higashihiroshima","koga","joetsu","hirosaki","matsusaka","kakegawa","fujinomiya","isahaya","kirishima","nagahama","kashihara","ueda","yonago","kakamigahara","yatsushiro","tsuruoka","nobeoka","hatsukaichi","ichinoseki","oshu","hakusan","tajimi","otaru","tondabayashi","habikino","kawachinagano","kani","kanoya"}
-NOMOCHI={"koto","meguro","chuo","mitaka","kodaira","kokubunji","koganei","zama","toda","kyotanabe","urasoe","otaru","kani"}
+NOMOCHI={"koto","meguro","chuo","mitaka","kodaira","kokubunji","koganei","zama","toda","kyotanabe","urasoe","otaru","kani","komae"}
 NOFEE={"shizuoka"}
 # 市の粗大ごみ収集がない市（title に「申込」を入れない）
 NOSHU={"joetsu","kakegawa","matsusaka","yaizu","fujieda","ueda","yatsushiro","tsuruoka","ichinoseki","oshu","otaru","kanoya"}
@@ -162,6 +162,10 @@ def _title(k):
 for _k in list(C): C[_k]=(C[_k][0],_title(_k),C[_k][2])
 # 地域ごとのタイトル・説明（記事を厚くした地域だけ。その地域ならではの事実を1つ入れる。料金の数字は入れない）
 TITLE={
+ "katano":"交野市の粗大ごみの出し方｜無料になる条件・料金・持ち込み・予約",
+ "kunitachi":"国立市の粗大ごみの出し方｜料金表・環境センターへの持ち込み・申込",
+ "komae":"狛江市の粗大ごみの出し方｜料金表・申込は30日に1回10点まで",
+ "wako":"和光市の粗大ごみの出し方｜料金・予約なしの持ち込み・申込",
  "kanoya":"鹿屋市の粗大ごみの出し方｜清掃センターへの持ち込み・許可業者",
  "kani":"可児市の粗大ごみの出し方｜シール・月1回の収集・許可業者・家電",
  "onojo":"大野城市の粗大ごみの出し方｜料金・23日締切・コールセンター・持ち込み",
