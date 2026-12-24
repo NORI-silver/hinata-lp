@@ -1,13 +1,13 @@
 {
  "generated": "2026-12-25",
- "total": 789210,
+ "total": 790710,
  "gsc": false,
  "agents": [
   {
    "id": "tokyo-west",
    "label": "東京23区・西（練馬・世田谷・杉並・板橋ほか）",
    "score": 117670,
-   "share": 0.1491,
+   "share": 0.1488,
    "areas": 7,
    "tiers": {
     "A": [
@@ -27,7 +27,7 @@
    "id": "tokyo-central",
    "label": "東京23区・都心と南（大田・品川・江東・新宿・港ほか）",
    "score": 105730,
-   "share": 0.134,
+   "share": 0.1337,
    "areas": 9,
    "tiers": {
     "A": [
@@ -50,7 +50,7 @@
    "id": "tokyo-east",
    "label": "東京23区・東（江戸川・足立・葛飾・墨田・台東・文京・荒川）",
    "score": 85120,
-   "share": 0.1079,
+   "share": 0.1077,
    "areas": 7,
    "tiers": {
     "A": [
@@ -71,7 +71,7 @@
    "id": "kanagawa",
    "label": "神奈川（横浜・川崎・相模原ほか）",
    "score": 115180,
-   "share": 0.1459,
+   "share": 0.1457,
    "areas": 15,
    "tiers": {
     "A": [
@@ -100,9 +100,9 @@
   {
    "id": "shutoken",
    "label": "埼玉・千葉・東京多摩・北関東",
-   "score": 112420,
-   "share": 0.1424,
-   "areas": 78,
+   "score": 113920,
+   "share": 0.1441,
+   "areas": 81,
    "tiers": {
     "A": [
      "chiba",
@@ -140,6 +140,7 @@
      "fukaya",
      "higashikurume",
      "higashimurayama",
+     "higashiyamato",
      "hino",
      "hitachi",
      "hitachinaka",
@@ -174,6 +175,7 @@
      "sakado",
      "sano",
      "sayama",
+     "shiki",
      "tama",
      "tochigi",
      "toda",
@@ -181,6 +183,7 @@
      "tsuchiura",
      "urayasu",
      "wako",
+     "warabi",
      "yachiyo",
      "kasukabe",
      "mito",
@@ -194,7 +197,7 @@
    "id": "kansai",
    "label": "関西（大阪・堺・神戸・京都ほか）",
    "score": 103890,
-   "share": 0.1316,
+   "share": 0.1314,
    "areas": 46,
    "tiers": {
     "A": [
@@ -255,7 +258,7 @@
    "id": "chiho",
    "label": "名古屋・福岡・仙台ほか地方（北海道・東北・中部・中国・四国・九州・沖縄）",
    "score": 149200,
-   "share": 0.189,
+   "share": 0.1887,
    "areas": 126,
    "tiers": {
     "A": [
@@ -2699,6 +2702,16 @@
    "top": []
   },
   {
+   "key": "higashiyamato",
+   "name": "東大和市",
+   "agent": "shutoken",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
    "key": "hikone",
    "name": "彦根市",
    "agent": "kansai",
@@ -3809,6 +3822,16 @@
    "top": []
   },
   {
+   "key": "shiki",
+   "name": "志木市",
+   "agent": "shutoken",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
    "key": "shimonoseki",
    "name": "下関市",
    "agent": "chiho",
@@ -4051,6 +4074,16 @@
   {
    "key": "wako",
    "name": "和光市",
+   "agent": "shutoken",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
+   "key": "warabi",
+   "name": "蕨市",
    "agent": "shutoken",
    "kw_volume": 0,
    "gsc_impressions": null,

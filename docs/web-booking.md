@@ -62,6 +62,7 @@
 | [東村山市](/guide/higashimurayama/) | ◯ だれでも | https://sodai-sys.jp/higashimurayama/users/ | 独自 |  | 1か月に同じ世帯で3回まで、1回8点まで |
 | [東近江市](/guide/higashiomi/) | △ 条件つき | https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/gomi_recycle/1001636/1001692/1008564.html | 独自 |  | ウェブのフォームはなく市公式LINEで申し込み（回収希望日の前週金曜正午まで・カードかPayPay払い）。清掃センターへ運べない人向けの有料収集。電話は収集日の4日前まで |
 | [東大阪市](/guide/higashiosaka/) | △ 条件つき | https://www.ogomi-higashiosaka.jp/eco/view/higashiosaka/top.html | /eco/view/ 形式 |  | インターネット受付は、前に電話で申し込んだことがあり住所・氏名が変わっていない人だけ。初めての人は電話で |
+| [東大和市](/guide/higashiyamato/) | ◯ だれでも | https://sodai-sys.jp/higashiyamato/users/ | 独自 |  |  |
 | [彦根市](/guide/hikone/) | ◯ だれでも | https://www.city.hikone.lg.jp/kakuka/seiso/center_osirase/25670.html | 独自 |  | 市のLINE公式アカウント |
 | [姫路市](/guide/himeji/) | × 電話など | — | — |  | 申し込みの制度はありません。決まった日に粗大ごみステーションへ出します（旧姫路市域）。引越しで出るごみはステーションに出せません |
 | [日野市](/guide/hino/) | △ 条件つき | https://logoform.jp/form/Z9UK/858763 | logoform.jp（フォーム） |  | 申請したあと受付から電話があり、収集日と金額を確かめます |
@@ -235,6 +236,7 @@
 | [世田谷区](/guide/setagaya/) | ◯ だれでも | https://www.sodai-setagaya.jp/ | /eco/view/ 形式 |  |  |
 | [瀬戸市](/guide/seto/) | ◯ だれでも | https://www.setogomi.com/ | 独自 |  |  |
 | [渋谷区](/guide/shibuya/) | ◯ だれでも | https://p1.govtech-express.com/webui/1496310592?survey=a0OIj000000M4WMMA0 | govtech-express.com（フォーム） |  |  |
+| [志木市](/guide/shiki/) | ◯ だれでも | https://www.city.shiki.lg.jp/soshiki/16/1215.html | 独自 |  |  |
 | [下関市](/guide/shimonoseki/) | ◯ だれでも | https://www.eco.city.shimonoseki.yamaguchi.jp/www2/pc/index.html | 独自 |  |  |
 | [品川区](/guide/shinagawa/) | ◯ だれでも | https://shinagawa-sodai.com/items | 独自 |  |  |
 | [新宿区](/guide/shinjuku/) | ◯ だれでも | https://www.shinjuku-sodai.com | 独自 | 要 |  |
@@ -282,6 +284,7 @@
 | [宇都宮市](/guide/utsunomiya/) | ◯ だれでも | https://lgpos.task-asp.net/cu/092011/ea/residents/portal/home | task-asp.net（フォーム） |  | 送った時点では仮の予約。受付センターからの完了メールで決まります |
 | [和歌山市](/guide/wakayama/) | △ 条件つき | https://www.sodai-wakayama-city.jp/ | 独自 |  | インターネット受付は2回目から。初めての人・市内で引っ越した人は電話で |
 | [和光市](/guide/wako/) | ◯ だれでも | https://apply.e-tumo.jp/city-wako-saitama-u/profile/userLogin_initDisplay | e-tumo.jp |  |  |
+| [蕨市](/guide/warabi/) | ◯ だれでも | https://www.city.warabi.saitama.jp/kurashi/gomi/dashikata/1003925.html | 独自 |  |  |
 | [八千代市](/guide/yachiyo/) | × 電話など | — | — |  | 申し込みは電話だけ |
 | [焼津市](/guide/yaizu/) | × 電話など | — | — |  | 市が申し込みで集める収集はなし（持ち込み） |
 | [山形市](/guide/yamagata/) | △ 条件つき | https://www.yamagata-sodai.com/ | 独自 | 要 | 1回3点まで。一覧にない品目は電話。メールアドレスの登録が必要 |
@@ -295,11 +298,11 @@
 | [米子市](/guide/yonago/) | × 電話など | — | — |  | 申し込み制の粗大ごみ収集はなし。自転車など燃えない大きなごみは収集シールを貼ってカレンダーの日に出す。ソファーなど分けられない物は許可業者か持ち込み |
 | [座間市](/guide/zama/) | ◯ だれでも | https://page.line.me/810zmawg?openQrModal=true<br>https://www.city.zama.kanagawa.jp/shisei/koho/hashin/1005094.html | 独自 |  | 市のLINE公式アカウントから |
 
-合計: ◯ だれでも 144、△ 条件つき 45、× 電話など 99
+合計: ◯ だれでも 147、△ 条件つき 45、× 電話など 99
 
 ## 予約サイトの形ごと（ウェブ予約できる地域）
 
-- 独自（95）：我孫子市・明石市・昭島市・秋田市・安城市・旭川市・別府市・茅ヶ崎市・筑紫野市・調布市・大東市・海老名市・富士見市・藤沢市・福井市・福岡市・船橋市・秦野市・浜松市・東村山市・東近江市・彦根市・枚方市・広島市・市川市・稲城市・入間市・伊勢原市・伊丹市・いわき市・岩国市・磐田市・門真市・鹿児島市・加古川市・鎌倉市・金沢市・刈谷市・柏市・春日井市・川崎市・加須市・小平市・国分寺市・小牧市・越谷市・久喜市・熊谷市・久留米市・草津市・釧路市・桑名市・町田市・松原市・松江市・水戸市・流山市・那覇市・奈良市・習志野市・練馬区・新潟市・新居浜市・西宮市・帯広市・小田原市・大垣市・岡山市・岡崎市・青梅市・大田区・西条市・さいたま市・坂戸市・札幌市・佐世保市・瀬戸市・下関市・品川区・新宿区・静岡市・周南市・草加市・立川市・戸田市・取手市・鳥取市・宇部市・浦安市・和歌山市・山形市・山口市・大和市・横須賀市・座間市
+- 独自（98）：我孫子市・明石市・昭島市・秋田市・安城市・旭川市・別府市・茅ヶ崎市・筑紫野市・調布市・大東市・海老名市・富士見市・藤沢市・福井市・福岡市・船橋市・秦野市・浜松市・東村山市・東近江市・東大和市・彦根市・枚方市・広島市・市川市・稲城市・入間市・伊勢原市・伊丹市・いわき市・岩国市・磐田市・門真市・鹿児島市・加古川市・鎌倉市・金沢市・刈谷市・柏市・春日井市・川崎市・加須市・小平市・国分寺市・小牧市・越谷市・久喜市・熊谷市・久留米市・草津市・釧路市・桑名市・町田市・松原市・松江市・水戸市・流山市・那覇市・奈良市・習志野市・練馬区・新潟市・新居浜市・西宮市・帯広市・小田原市・大垣市・岡山市・岡崎市・青梅市・大田区・西条市・さいたま市・坂戸市・札幌市・佐世保市・瀬戸市・志木市・下関市・品川区・新宿区・静岡市・周南市・草加市・立川市・戸田市・取手市・鳥取市・宇部市・浦安市・和歌山市・蕨市・山形市・山口市・大和市・横須賀市・座間市
 - logoform.jp（フォーム）（26）：会津若松市・福島市・半田市・東久留米市・日野市・一宮市・稲沢市・伊勢市・亀岡市・唐津市・小金井市・狛江市・国立市・松本市・三島市・宮崎市・西東京市・沖縄市・小山市・狭山市・高松市・多摩市・東海市・土浦市・浦添市・うるま市
 - e-tumo.jp（22）：足立区・上尾市・朝霞市・文京区・千代田区・中央区・江戸川区・ひたちなか市・板橋区・川西市・北区・前橋市・松山市・港区・長岡市・新座市・大阪市・杉並区・台東区・所沢市・豊島区・和光市
 - /eco/view/ 形式（20）：尼崎市・厚木市・八王子市・東大阪市・生駒市・交野市・川口市・北九州市・神戸市・倉敷市・長崎市・名古屋市・佐賀市・仙台市・世田谷区・宝塚市・徳島市・豊橋市・つくば市・横浜市
