@@ -1,13 +1,13 @@
 {
- "generated": "2026-11-08",
- "total": 787210,
+ "generated": "2026-12-25",
+ "total": 789210,
  "gsc": false,
  "agents": [
   {
    "id": "tokyo-west",
    "label": "東京23区・西（練馬・世田谷・杉並・板橋ほか）",
    "score": 117670,
-   "share": 0.1495,
+   "share": 0.1491,
    "areas": 7,
    "tiers": {
     "A": [
@@ -27,7 +27,7 @@
    "id": "tokyo-central",
    "label": "東京23区・都心と南（大田・品川・江東・新宿・港ほか）",
    "score": 105730,
-   "share": 0.1343,
+   "share": 0.134,
    "areas": 9,
    "tiers": {
     "A": [
@@ -50,7 +50,7 @@
    "id": "tokyo-east",
    "label": "東京23区・東（江戸川・足立・葛飾・墨田・台東・文京・荒川）",
    "score": 85120,
-   "share": 0.1081,
+   "share": 0.1079,
    "areas": 7,
    "tiers": {
     "A": [
@@ -71,7 +71,7 @@
    "id": "kanagawa",
    "label": "神奈川（横浜・川崎・相模原ほか）",
    "score": 115180,
-   "share": 0.1463,
+   "share": 0.1459,
    "areas": 15,
    "tiers": {
     "A": [
@@ -100,9 +100,9 @@
   {
    "id": "shutoken",
    "label": "埼玉・千葉・東京多摩・北関東",
-   "score": 110920,
-   "share": 0.1409,
-   "areas": 75,
+   "score": 112420,
+   "share": 0.1424,
+   "areas": 78,
    "tiers": {
     "A": [
      "chiba",
@@ -156,9 +156,11 @@
      "koga",
      "koganei",
      "kokubunji",
+     "komae",
      "konosu",
      "kuki",
      "kumagaya",
+     "kunitachi",
      "misato",
      "nagareyama",
      "narashino",
@@ -178,6 +180,7 @@
      "toride",
      "tsuchiura",
      "urayasu",
+     "wako",
      "yachiyo",
      "kasukabe",
      "mito",
@@ -190,9 +193,9 @@
   {
    "id": "kansai",
    "label": "関西（大阪・堺・神戸・京都ほか）",
-   "score": 103390,
-   "share": 0.1313,
-   "areas": 45,
+   "score": 103890,
+   "share": 0.1316,
+   "areas": 46,
    "tiers": {
     "A": [
      "osaka",
@@ -228,6 +231,7 @@
      "kakogawa",
      "kameoka",
      "kashihara",
+     "katano",
      "kawachinagano",
      "kawanishi",
      "kishiwada",
@@ -251,7 +255,7 @@
    "id": "chiho",
    "label": "名古屋・福岡・仙台ほか地方（北海道・東北・中部・中国・四国・九州・沖縄）",
    "score": 149200,
-   "share": 0.1895,
+   "share": 0.189,
    "areas": 126,
    "tiers": {
     "A": [
@@ -3105,6 +3109,16 @@
    "top": []
   },
   {
+   "key": "katano",
+   "name": "交野市",
+   "agent": "kansai",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
    "key": "kawachinagano",
    "name": "河内長野市",
    "agent": "kansai",
@@ -3235,6 +3249,16 @@
    "top": []
   },
   {
+   "key": "komae",
+   "name": "狛江市",
+   "agent": "shutoken",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
    "key": "komaki",
    "name": "小牧市",
    "agent": "chiho",
@@ -3277,6 +3301,16 @@
   {
    "key": "kumagaya",
    "name": "熊谷市",
+   "agent": "shutoken",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
+   "key": "kunitachi",
+   "name": "国立市",
    "agent": "shutoken",
    "kw_volume": 0,
    "gsc_impressions": null,
@@ -4008,6 +4042,16 @@
    "key": "uruma",
    "name": "うるま市",
    "agent": "chiho",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
+   "key": "wako",
+   "name": "和光市",
+   "agent": "shutoken",
    "kw_volume": 0,
    "gsc_impressions": null,
    "score": 500,
