@@ -27,6 +27,7 @@ var css = ".shops{display:flex;flex-direction:column;gap:8px;margin:6px 0}"
  + ".shop .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.shop .who img{border-radius:50%}.shop .who a,.shop .who span{font-weight:700;color:var(--ink,#14324A)}.shop .who small{color:var(--muted,#587184)}"
  + ".shop .rv p{margin:4px 0;white-space:pre-wrap;line-height:1.6}.shop .rv a.orig{font-size:11px;color:var(--muted,#587184)}"
  + ".shop .head{margin:0 0 4px;font-size:11px;color:var(--muted,#587184)}.shop .panel .src{display:block;text-align:right;margin-top:4px}"
+ + ".shops .load{align-self:flex-start;min-height:44px;padding:10px 16px;border:1px solid var(--accent,#0A74B8);border-radius:12px;background:#fff;color:var(--accent,#0A74B8);font:inherit;font-size:14px;font-weight:700;cursor:pointer}.shops .msg{margin:0;font-size:13px}"
  + ".shop .ext{font-size:12px;color:var(--accent,#0A74B8)}.shops .note{font-size:11px;color:var(--muted,#587184);margin:0}";
 var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -74,13 +75,23 @@ function openReviews(city, chain, panel, btn){
   }).catch(function(){ panel.textContent = "口コミを読み込めませんでした。時間をおいてもう一度お試しください。"; });
 }
 
+// はじめは地図へのリンクだけを出し、ボタンを押した人の分だけ店の情報を取り寄せる（1回に3店ぶん問い合わせるので、月300回の上限をすぐ使い切らないため。2026-12-25）
+function offer(box, city){
+  if (box.dataset.shown === city && box.childNodes.length) return;
+  box.dataset.shown = city;
+  fallback(box, city);
+  if (!GAS_URL) return;
+  var b = el("button", "load", "お店の住所と口コミの点数を見る"); b.type = "button";
+  b.addEventListener("click", function(){ track("open_shops"); render(box); });
+  box.insertBefore(b, box.firstChild);
+}
+
 function render(box){
   var city = box.getAttribute("data-city");
   // 口コミを取り寄せていない市区（全国の記事など）は、data-name の市の名前で地図へのリンクだけを出す
   if (!AREAS[city]) { var nm = (box.getAttribute("data-name") || "").trim(); if (nm) fallback(box, city, nm); else box.replaceChildren(); return; }
-  if (box.dataset.shown === city && box.childNodes.length) return;
-  box.dataset.shown = city;
   if (!GAS_URL) { fallback(box, city); return; }
+  box.setAttribute("aria-live", "polite");
   box.textContent = "近くのお店を読み込んでいます…";
   get({kind:"shops", city:city}).then(function(j){
     var shops = j && j.ok && j.shops ? j.shops.filter(function(v){ return CHAIN_RE[v.chain] && CHAIN_RE[v.chain].test(v.name || ""); }) : [];
@@ -104,12 +115,15 @@ function render(box){
       box.appendChild(s);
     });
     box.appendChild(el("p", "note", "買取チェーンの近くのお店です。提携しているお店ではありません。出張査定・キャンセル無料かどうかを確認してから頼みます。"));
-  }).catch(function(){ fallback(box, city); });
+  }).catch(function(){
+    if (box.getAttribute("data-city") !== city) return;
+    delete memo[JSON.stringify({kind:"shops", city:city})];
+    fallback(box, city);
+    box.insertBefore(el("p", "msg", "いまはお店の情報を読み込めませんでした。下の地図のリンクから見られます。"), box.firstChild);
+  });
 }
 
-// 画面に入ったときだけ読み込む（地図サービスへの問い合わせ回数を抑える）
-var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { io.unobserve(e.target); render(e.target); } }); }, {rootMargin:"200px"}) : null;
-function scan(){ document.querySelectorAll(".shops[data-city]").forEach(function(b){ if (io && GAS_URL && AREAS[b.getAttribute("data-city")] && !memo[JSON.stringify({kind:"shops", city:b.getAttribute("data-city")})]) io.observe(b); else render(b); }); }
+function scan(){ document.querySelectorAll(".shops[data-city]").forEach(function(b){ var c = b.getAttribute("data-city"); if (AREAS[c]) offer(b, c); else render(b); }); }
 window.hinataShops = {scan:scan, render:render};
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
 })();
