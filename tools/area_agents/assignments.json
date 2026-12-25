@@ -1,13 +1,13 @@
 {
  "generated": "2026-12-25",
- "total": 790710,
+ "total": 792710,
  "gsc": false,
  "agents": [
   {
    "id": "tokyo-west",
    "label": "東京23区・西（練馬・世田谷・杉並・板橋ほか）",
    "score": 117670,
-   "share": 0.1488,
+   "share": 0.1484,
    "areas": 7,
    "tiers": {
     "A": [
@@ -27,7 +27,7 @@
    "id": "tokyo-central",
    "label": "東京23区・都心と南（大田・品川・江東・新宿・港ほか）",
    "score": 105730,
-   "share": 0.1337,
+   "share": 0.1334,
    "areas": 9,
    "tiers": {
     "A": [
@@ -50,7 +50,7 @@
    "id": "tokyo-east",
    "label": "東京23区・東（江戸川・足立・葛飾・墨田・台東・文京・荒川）",
    "score": 85120,
-   "share": 0.1077,
+   "share": 0.1074,
    "areas": 7,
    "tiers": {
     "A": [
@@ -71,7 +71,7 @@
    "id": "kanagawa",
    "label": "神奈川（横浜・川崎・相模原ほか）",
    "score": 115180,
-   "share": 0.1457,
+   "share": 0.1453,
    "areas": 15,
    "tiers": {
     "A": [
@@ -100,9 +100,9 @@
   {
    "id": "shutoken",
    "label": "埼玉・千葉・東京多摩・北関東",
-   "score": 113920,
-   "share": 0.1441,
-   "areas": 81,
+   "score": 114420,
+   "share": 0.1443,
+   "areas": 82,
    "tiers": {
     "A": [
      "chiba",
@@ -153,6 +153,7 @@
      "kazo",
      "kiryu",
      "kisarazu",
+     "kiyose",
      "kodaira",
      "koga",
      "koganei",
@@ -197,7 +198,7 @@
    "id": "kansai",
    "label": "関西（大阪・堺・神戸・京都ほか）",
    "score": 103890,
-   "share": 0.1314,
+   "share": 0.1311,
    "areas": 46,
    "tiers": {
     "A": [
@@ -257,9 +258,9 @@
   {
    "id": "chiho",
    "label": "名古屋・福岡・仙台ほか地方（北海道・東北・中部・中国・四国・九州・沖縄）",
-   "score": 149200,
-   "share": 0.1887,
-   "areas": 126,
+   "score": 150700,
+   "share": 0.1901,
+   "areas": 129,
    "tiers": {
     "A": [
      "nagoya",
@@ -300,6 +301,7 @@
      "fujieda",
      "fujinomiya",
      "fukui",
+     "ginowan",
      "hachinohe",
      "hakusan",
      "handa",
@@ -327,6 +329,7 @@
      "kasugai",
      "kirishima",
      "kitami",
+     "kitanagoya",
      "kofu",
      "komaki",
      "komatsu",
@@ -342,6 +345,7 @@
      "nagaoka",
      "niihama",
      "nishio",
+     "nisshin",
      "nobeoka",
      "numazu",
      "obihiro",
@@ -2602,6 +2606,16 @@
    "top": []
   },
   {
+   "key": "ginowan",
+   "name": "宜野湾市",
+   "agent": "chiho",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
    "key": "habikino",
    "name": "羽曳野市",
    "agent": "kansai",
@@ -3212,6 +3226,26 @@
    "top": []
   },
   {
+   "key": "kitanagoya",
+   "name": "北名古屋市",
+   "agent": "chiho",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
+   "key": "kiyose",
+   "name": "清瀬市",
+   "agent": "shutoken",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
    "key": "kodaira",
    "name": "小平市",
    "agent": "shutoken",
@@ -3574,6 +3608,16 @@
   {
    "key": "nishio",
    "name": "西尾市",
+   "agent": "chiho",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
+   "key": "nisshin",
+   "name": "日進市",
    "agent": "chiho",
    "kw_volume": 0,
    "gsc_impressions": null,

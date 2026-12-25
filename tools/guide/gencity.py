@@ -144,7 +144,7 @@ def itemlinks(body):
 OOGATA={"sapporo","kobe","kyoto","hiroshima","kumamoto","ichikawa","fujisawa","higashiosaka","chigasaki","otsu","amagasaki","nara","tottori","iwaki","odawara","kawanishi","ogaki","tomakomai","hirosaki","obihiro","omuta","ebetsu","ikoma","hatsukaichi","niihama","komatsu"}
 # 申し込み制の収集がない市（「収集の予約が」と書かない）
 NOYOYAKU={"fujimino","fukaya","yaizu","fujieda","higashihiroshima","koga","joetsu","hirosaki","matsusaka","kakegawa","fujinomiya","isahaya","kirishima","nagahama","kashihara","ueda","yonago","kakamigahara","yatsushiro","tsuruoka","nobeoka","hatsukaichi","ichinoseki","oshu","hakusan","tajimi","otaru","tondabayashi","habikino","kawachinagano","kani","kanoya"}
-NOMOCHI={"koto","meguro","chuo","mitaka","kodaira","kokubunji","koganei","zama","toda","kyotanabe","urasoe","otaru","kani","komae","warabi","higashiyamato"}
+NOMOCHI={"koto","meguro","chuo","mitaka","kodaira","kokubunji","koganei","zama","toda","kyotanabe","urasoe","otaru","kani","komae","warabi","higashiyamato","kitanagoya"}
 NOFEE={"shizuoka"}
 # 市の粗大ごみ収集がない市（title に「申込」を入れない）
 NOSHU={"joetsu","kakegawa","matsusaka","yaizu","fujieda","ueda","yatsushiro","tsuruoka","ichinoseki","oshu","otaru","kanoya"}
@@ -162,6 +162,10 @@ def _title(k):
 for _k in list(C): C[_k]=(C[_k][0],_title(_k),C[_k][2])
 # 地域ごとのタイトル・説明（記事を厚くした地域だけ。その地域ならではの事実を1つ入れる。料金の数字は入れない）
 TITLE={
+ "kiyose":"清瀬市の粗大ごみの出し方｜料金表・スプリング入り・持ち込み",
+ "nisshin":"日進市の粗大ごみの出し方｜1点の数え方・金属類・持ち込み・予約",
+ "kitanagoya":"北名古屋市の粗大ごみの出し方｜料金・マットレス・ネット申込",
+ "ginowan":"宜野湾市の粗大ごみの出し方｜電話申込・重さ別の料金・持ち込み",
  "shiki":"志木市の粗大ごみの出し方｜料金表・環境センターへの持ち込み・予約",
  "warabi":"蕨市の粗大ごみの出し方｜1点の数え方・収集券・電話と電子申請",
  "higashiyamato":"東大和市の粗大ごみの出し方｜料金表・急ぐときは電話・シール",
@@ -220,6 +224,8 @@ for _k in TITLE: C[_k]=(C[_k][0],TITLE[_k],DESC.get(_k,C[_k][2]))
 EXTRA_LATE={"chiba":'<div class="point" id="chiba-move-quote">\n      <b>千葉市の引越しで、回収も持ち込みも間に合わない方へ</b>\n      <p>引越しで一度に多くのごみが出るときは、千葉市の許可業者に有料で頼める場合があります。退去日までに回収できるか、運び出しを含む総額はいくらかを依頼前に確認してください。</p>\n      <p><a href="https://dustalk.com/" data-link="quote" target="_blank" rel="noopener noreferrer" onclick="gtag(\'event\',\'hinata_chiba_quote_click\')">許可業者の見積もりを確認する（ダストーク・外部サイト）</a></p>\n      <p>千葉市の粗大ごみ収集とは別のサービスです。このリンクから診断の入力内容や写真は渡しません。<a href="https://www.city.chiba.jp/kankyo/junkan/shushugyomu/syusyushinai.html">千葉市の案内</a></p>\n    </div>'}
 # 「引越しで間に合わないとき」の文を、予約のしくみが違う市だけ差し替える
 LATE1={
+ "ginowan":"受付に電話して、早い収集日がないか聞く",
+ "kitanagoya":"環境課に電話して、早い収集日がないか聞く",
  "matsuyama":"次の申込期間（地区ごと・年6回）を市のページで確かめて、早めに申し込む",
  "higashiosaka":"受付に電話して、早い収集日がないか聞く（初めての人はインターネットで申し込めません）",
  "wakayama":"受付に電話して、早い収集日がないか聞く（初めての人はインターネットで申し込めません）",
@@ -356,6 +362,7 @@ LATE1={
  "kashihara":"資源循環課に、有料の一時多量ごみ収集を電話で頼む",
 }
 LATE3={
+ "ginowan":"環境対策課で搬入許可証をもらい、倉浜衛生施設組合へ自分で持ち込む",
  "kishiwada":"可燃ごみ・金属ごみが多いときは岸和田貝塚クリーンセンターへ（粗大ごみを持ち込めるかは組合に確認）",
  "hino":"持ち込むなら、粗大ごみを受け付けるか先に市に確かめる",
  "urayasu":"",
