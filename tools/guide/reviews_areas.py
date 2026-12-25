@@ -1,6 +1,7 @@
 # 口コミ部品（reviews.js と backend/reviews.gs）の AREAS を、地域記事の市区（data/areas.js）から作り直す
 #   値は地図サービスで検索するときの市区名。東京23区と府中市は同じ名前がほかの県にもあるので「東京都」を付ける。
-#   backend/reviews.gs を変えたら、Apps Script「hinata 口コミ」に貼り直して、同じデプロイの新しいバージョンを出す（URLは変えない）。
+#   市区を足しただけなら Apps Script「hinata 口コミ」への貼り直しは要らない（reviews.gs の area_ がサイトの reviews.js を読む）。
+#   backend/reviews.gs の動きを変えたときだけ貼り直して、同じデプロイの新しいバージョンを出す（URLは変えない）。
 import json,os,re,sys
 ROOT=sys.argv[1]
 s=open(os.path.join(ROOT,"data/areas.js"),encoding="utf-8").read()
