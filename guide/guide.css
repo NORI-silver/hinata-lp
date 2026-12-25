@@ -77,7 +77,10 @@ td:first-child{font-weight:700}
 article .route h3{margin:0;font-size:16px}
 article .route p{margin:0;font-size:14px;color:var(--muted)}
 td a[href^="tel:"]{white-space:nowrap}
-.cmp th[scope=row],.cmp3 td:nth-child(2){white-space:nowrap}
+.cmp th[scope=row]{white-space:nowrap}
+@media (min-width:700px){.cmp3 td:nth-child(2){white-space:nowrap}}
+@media (max-width:699px){.cmp3 th,.cmp3 td{padding-left:6px;padding-right:6px}.cmp3 th[scope=row]{white-space:normal;min-width:5em}}
+td.num{min-width:5.2em}
 /* 説明図（tools/guide/figures.py のインラインSVG） */
 .fig{margin:10px 0 22px}
 .fig svg{width:100%;height:auto;display:block}
