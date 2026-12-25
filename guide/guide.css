@@ -85,3 +85,11 @@ td.num{min-width:5.2em}
 .fig{margin:10px 0 22px}
 .fig svg{width:100%;height:auto;display:block}
 .fig figcaption{font-size:.86rem;color:var(--muted);margin-top:8px;line-height:1.6}
+/* 市区名で表をしぼる欄（持ち込み・処理券のまとめ） */
+.find{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.find[hidden]{display:none}
+.find label{display:block;font-weight:700;margin-bottom:6px}
+.find input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+.find p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.find p:empty{display:none}
+.conv li{line-height:2}
