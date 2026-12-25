@@ -5,7 +5,7 @@
 # キーワードは docs/keywords.md（キーワードプランナー 2026-10-31）。gencity.py → hub.py → areas.py のあとに実行する。
 import json,os,re,sys
 ROOT=sys.argv[1]; HERE=os.path.dirname(os.path.abspath(__file__)); CD=os.path.join(HERE,"city")
-sys.path.insert(0,HERE); import figures  # 説明図（インラインSVG）
+sys.path.insert(0,HERE); import buylib,figures  # 説明図（インラインSVG）
 SITE="https://hinata.shiokonbu.com"; DATE="2026-10-31"; CHECK="2026年10月30〜31日"
 src=open(os.path.join(HERE,"gencity.py"),encoding="utf-8").read()
 _cwd=os.getcwd(); os.chdir(ROOT)
@@ -18,6 +18,9 @@ fees=open(os.path.join(ROOT,"guide/fees/index.html"),encoding="utf-8").read()
 HEAD_TPL=fees.split("<title>")[0]
 FOOT=fees[fees.index("  <footer class=\"foot\">"):]
 FONTS=re.search(r'<link rel="icon".*?guide\.css">\n',fees,re.S).group(0)
+_ds=sorted(ns["CHKD"].get(k,DATE) for k in C); _j=lambda d:"%d月%d日"%tuple(int(x) for x in d.split("-")[1:])
+RANGE=f"{_ds[-1][:4]}年10月30日〜{_j(_ds[-1])}"  # 市区の表は地域記事から作るので、記事の確認日の幅を出す（年をまたいだら年も出す）
+if _ds[-1][:4]!="2026": RANGE=f"2026年10月30日〜{_ds[-1][:4]}年{_j(_ds[-1])}"
 ORDER=[k for r in RORDER for k in C if REGION[k]==r]
 def pt(k): return {x[0]:x[1] for x in A[k]["pt"]}
 
@@ -59,7 +62,7 @@ def page(path,title,desc,crumb,h1,lead,body):
   <header class="hero">
     <h1>{h1}</h1>
     <p>{lead}</p>
-    <p class="meta">{CHECK}に各市区の公式ページで確認・料金や日数は目安です（<a href="/about/">運営者と調べ方</a>）</p>
+    <p class="meta">{CHECK if path=="/guide/kaden/" else RANGE}に各市区の公式ページで確認・料金や日数は目安です（<a href="/about/">運営者と調べ方</a>）</p>
   </header>
   <article>
 {body}
@@ -91,11 +94,29 @@ def page(path,title,desc,crumb,h1,lead,body):
     open(p,"w",encoding="utf-8").write(out)
     print(path,len(title),len(desc))
 
+# 市区名で表をしぼる欄（JavaScript が動くときだけ出る。入力はどこにも送らない）
+FIND='''<div class="find" hidden><label for="find-q">市区の名前でさがす</label><input id="find-q" type="search" placeholder="例：品川、うるま" autocomplete="off"><p role="status" aria-live="polite"></p></div>
+    <script>
+    addEventListener("DOMContentLoaded",function(){
+      var box=document.querySelector(".find"),q=box.querySelector("input"),st=box.querySelector("p"),ts=[].slice.call(document.querySelectorAll("table[data-find]"));
+      box.hidden=false;
+      q.addEventListener("input",function(){
+        var v=q.value.replace(/\\s/g,""),n=0;
+        ts.forEach(function(t){
+          var m=0;
+          [].forEach.call(t.tBodies[0].rows,function(r){var c=r.cells[0].textContent,ok=!v||c.indexOf(v)>-1||v.indexOf(c)>-1;r.hidden=!ok;if(ok)m++;});
+          t.hidden=!m;t.previousElementSibling.hidden=!m;n+=m;
+        });
+        st.textContent=!v?"":n?n+"件見つかりました":"見つかりません。市区の名前だけを漢字で入れてみてください。記事のない市町村は、表の下の「調べ方」へ";
+      });
+    });
+    </script>
+    '''
 def regtables(cell,head,pre):
     # 地方ごとに h3 と表を分け、表の上に地方へ飛ぶリンクを置く
     rs=[r for r in RORDER if any(REGION[k]==r for k in ORDER)]
     nav='<p>'+"・".join(f'<a href="#{pre}{i}">{r}</a>' for i,r in enumerate(rs))+'</p>\n'
-    return nav+"".join(f'    <h3 id="{pre}{i}">{r}</h3>\n    <table class="cmp"><thead><tr><th scope="col">市区</th><th scope="col">{head}</th></tr></thead><tbody>'+"".join(cityrow(k,cell(k)) for k in ORDER if REGION[k]==r)+'</tbody></table>\n' for i,r in enumerate(rs))+'    <p>お住まいの市町村が表にないときは、<a href="/guide/how-to-check/">記事のない市町村の粗大ごみの調べ方</a>を見てください。</p>\n'
+    return FIND+nav+"".join(f'    <h3 id="{pre}{i}">{r}</h3>\n    <table class="cmp" data-find><thead><tr><th scope="col">市区</th><th scope="col">{head}</th></tr></thead><tbody>'+"".join(cityrow(k,cell(k)) for k in ORDER if REGION[k]==r)+'</tbody></table>\n' for i,r in enumerate(rs))+'    <p>お住まいの市町村が表にないときは、<a href="/guide/how-to-check/">記事のない市町村の粗大ごみの調べ方</a>を見てください。</p>\n'
 def cityrow(k,cell):
     n=C[k][0]
     return f'<tr><th scope="row"><a href="/guide/{k}/">{n}</a></th><td>{cell}</td></tr>'
@@ -171,10 +192,10 @@ nen_body=f'''    <h2 id="nenmatsu">年末年始に粗大ごみを持ち込むと
     </ul>
     <p>下の表は、{len(NEN)}市区の記事に書いてある年末年始の休みと混雑を、記事を確かめた日の時点のまま集めたものです。その年の日程は、市区の広報（12月号）や公式ページで必ず確かめてください。施設が2つ以上ある市区は、どの施設の決まりかを記事で確かめてください。</p>
 {_nenrows()}'''
-rows=regtables(lambda k:pt(k).get("持ち込み") or MOCHI.get(k,FALLBACK),f"持ち込み（{CHECK}確認）","m")
+rows=regtables(lambda k:pt(k).get("持ち込み") or MOCHI.get(k,FALLBACK),f"持ち込み（{RANGE}確認）","m")
 mochi_body=f'''    <h2>粗大ごみの持ち込みとは</h2>
     <p>粗大ごみを自分の車で市区の施設へ運んで出す方法です。収集の予約が先まで埋まっているときや、引越しまで日がないときに使えます。予約がいらない市（札幌市・相模原市・北九州市・広島市など）や、収集より安い区（板橋区・葛飾区は半額、江戸川区は自転車が収集900円に対し持ち込み400円）もあります。</p>
-    <p>一方で、持ち込みを受け付けていない区（江東区・目黒区・中央区など）や、公式ページに案内が見当たらない市区もあります。まず下の一覧で、お住まいの市区を確かめてください。</p>
+    <p>一方で、持ち込みを受け付けていない区（江東区・目黒区・中央区など）や、公式ページに案内が見当たらない市区もあります。まず<a href="#ichiran">下の一覧</a>で、お住まいの市区をさがしてください。</p>
     <p>持ち込む施設の名前は、清掃工場・クリーンセンター・リサイクルセンター・自己搬入ヤード・中継所など市区で違います。「ゴミ処理場に持ち込みたい」ときも、まずはお住まいの市区が案内している施設を確かめます。</p>
 
     <h2 id="kankatsu">持ち込み施設はだれが運営している？</h2>
@@ -218,7 +239,7 @@ mochi_body=f'''    <h2>粗大ごみの持ち込みとは</h2>
     <p>持ち込めるのは、その市区に住む人の家のごみを本人が運ぶ場合だけです。家のごみを代わりに運べるのは市区の許可業者だけで、「無料で回収します」という巡回の業者に頼むのはやめましょう（<a href="/guide/scam/">ぼったくりの実例と見分け方</a>）。</p>
 
 {nen_body}
-    <h2>市区ごとの持ち込み先</h2>
+    <h2 id="ichiran">市区ごとの持ち込み先</h2>
     <p>市区名を押すと、その市区の記事（申し込み・料金・家電・買取店）が開きます。施設の住所・受付時間・最新の料金は、記事の出典から市区の公式ページで確かめてください。</p>
     {rows}
     <h2>持ち込みのよくある質問</h2>
@@ -246,9 +267,32 @@ PAY={
 }
 def paycell(k):
     p=pt(k); xs=[x for x in (p.get("料金"),p.get("支払い")) if x]
+    b=buylib.buy(k)
+    if k in buylib.NOKEN: xs.append("<b>処理券は使わない</b>")
+    elif b: xs.append("<b>買える所</b>："+b)
     return "<br>".join(xs) if xs else PAY.get(k,FALLBACK)
-rows=regtables(paycell,f"料金と払い方（{CHECK}確認）","r")
-ken_body=f'''    <h2>粗大ごみ処理券（シール）とは</h2>
+rows=regtables(paycell,f"料金・払い方・買える所（{RANGE}確認）","r")
+CONV=[k for k in ORDER if buylib.conv(k)]
+def names(ks): return "・".join(f'<a href="/guide/{k}/">{C[k][0]}</a>'+(f"（{buylib.CHAIN[k]}）" if k in buylib.CHAIN else "") for k in ks)
+convlist="".join(f'      <li><b>{g}</b>：{names([k for k in CONV if REGION[k]==g])}</li>\n' for g in RORDER if any(REGION[k]==g for k in CONV))
+ken_body=f'''    <div class="point"><b>先に答え：コンビニで買える？</b>
+      <ul>
+        <li>買える市区があります。記事のある{len(ORDER)}市区のうち、少なくとも<strong>{len(CONV)}市区</strong>は、公式の案内にコンビニで買えると書いてありました（<a href="#conbini">一覧</a>）</li>
+        <li>同じ市区でも、売っていない店があります。レジでは「〇〇市の粗大ごみ処理券を△円分」のように、市区の名前と金額を伝えます</li>
+        <li>申し込みがいる市区では、申し込んで金額を聞いてから買います。払い戻しできない市区が多いためです</li>
+        <li>ほかの市区の券は使えません。券を使わない市もあります</li>
+      </ul>
+      <p><a href="#ryokin"><b>お住まいの市区をさがす</b></a>（料金と買える所）</p>
+    </div>
+
+    <h2 id="conbini">コンビニで粗大ごみシール（処理券）を買える{len(CONV)}市区</h2>
+    <p>市区の公式ページに、コンビニで買えると書いてあった所です。かっこの中は、公式の案内にそのチェーンや「一部の店」とだけ書いてあった市です。「コピー機」の市は、店のマルチコピー機で券を印刷して買います。市区の名前を押すと、料金と申し込み方の記事が開きます。</p>
+    <ul class="conv">
+{convlist}    </ul>
+    <p>ここにない市区は、買えないという意味ではありません。「取扱店で買う」とだけ案内している市区もあるので、<a href="#ryokin">下の表</a>の「買える所」を見てください。</p>
+    <p><b>処理券を使わないと記事で確かめた市</b>：{names([k for k in ORDER if k in buylib.NOKEN])}。料金がかからない市、収集の日に現金で払う市、あとから納付書が届く市などがあります。</p>
+
+    <h2>粗大ごみ処理券（シール）とは</h2>
     <p>粗大ごみの手数料を前払いした印です。申し込みのときに言われた金額分を買い、出す物に貼っておきます。呼び方は市区で違い、東京23区の「有料粗大ごみ処理券」、横浜市の「粗大ごみ収集シール」、名古屋市や仙台市の「納付券」、神戸市の「大型ごみシール券」、浜松市の「納付済証」などがあります。</p>
 
     <h2>出し方の流れ</h2>
@@ -269,11 +313,11 @@ ken_body=f'''    <h2>粗大ごみ処理券（シール）とは</h2>
     </ul>
 {figures.ticket()}    <p>書き方や貼る場所の細かい決まりは市区で違います。お住まいの市区の記事から公式ページを確かめてください。持ち込みのときも、処理券を先に買っておく市区（横浜市・浜松市など）と、施設で重さに応じて現金で払う市区があります（<a href="/guide/mochikomi/">粗大ごみの持ち込み</a>）。</p>
 
-    <h2 id="ryokin">市区ごとの料金と払い方</h2>
+    <h2 id="ryokin">市区ごとの料金・払い方・シールを買える所</h2>
     {rows}
     <h2>処理券のよくある質問</h2>
     <h3>処理券（シール）はコンビニで買える？</h3>
-    <p>多くの市区で、目印のステッカーがあるコンビニ・スーパー・ドラッグストアで買えます。どのお店が取扱所かは市区のページで確かめられます。</p>
+    <p>市区によります。記事のある{len(ORDER)}市区のうち、少なくとも{len(CONV)}市区は、公式の案内にコンビニで買えると書いてありました（<a href="#conbini">市区の一覧</a>）。どのお店が取扱所かは市区のページで確かめられます。</p>
     <h3>申し込む前に買っておいてもいい？</h3>
     <p>申し込んでから買うのが安全です。品目ごとの金額は申し込みのときにわかり、払い戻しや再発行ができない市区が多いためです。</p>
     <h3>前に住んでいた市区の処理券は使える？</h3>
@@ -502,10 +546,10 @@ page("/guide/mochikomi/","粗大ごみの持ち込み（ゴミ処理場）｜予
  f"粗大ごみを自分で市区の施設へ持ち込む方法をまとめました。予約の要否、料金（無料・処理券・重さで現金）、本人確認書類、回数の上限と、{len(ORDER)}市区それぞれの持込先を公式ページで確かめた一覧です。",
  "粗大ごみの持ち込み","粗大ごみの持ち込み（予約・料金・持ち物）",
  "収集の予約が取れないとき、車があれば市区の施設へ自分で持ち込めることがあります。予約・料金・持ち物の確かめ方と、市区ごとの持込先をまとめました。",mochi_body)
-page("/guide/shoriken/",f"粗大ごみ処理券（シール）の買い方・貼り方｜コンビニ・料金・{len(ORDER)}市区",
- f"粗大ごみ処理券（シール・納付券）の買い方と貼り方をまとめました。コンビニなどの取扱所、申し込んでから買う理由、キャッシュレス払い、ほかの市区の券が使えないことと、{len(ORDER)}市区の料金と払い方の一覧です。",
- "粗大ごみ処理券（シール）","粗大ごみ処理券（シール）の買い方・貼り方",
- "粗大ごみの手数料は、処理券やシールを買って貼るのが基本です。どこで買うか、いつ買うか、どう貼るかと、市区ごとの料金と払い方をまとめました。",ken_body)
+page("/guide/shoriken/",f"粗大ごみシール（処理券）はコンビニで買える？{len(CONV)}市区の一覧と買い方",
+ f"粗大ごみシール（処理券）をコンビニで買える{len(CONV)}市区を、公式ページで確かめて一覧にしました。どこで買えるか、先に申し込む理由、貼り方、券を使わない市と、{len(ORDER)}市区の料金もまとめています。",
+ "粗大ごみ処理券（シール）","粗大ごみシール（処理券）はコンビニで買える？<br>買い方と貼り方",
+ "粗大ごみシール（処理券）は、コンビニやスーパーで買える市区があります。買える市区の一覧と、いつ買うか、どう貼るか、市区ごとの料金をまとめました。",ken_body)
 page("/guide/kaden/","家電リサイクル券の買い方と料金｜郵便局での書き方・指定引取場所",
  "家電リサイクル券を郵便局で買う手順を、券の書き方・払込手数料から、指定引取場所への持ち込みと控えの保管まで説明します。4品目のリサイクル料金の目安と、お店に頼む方法との違いも。",
  "家電リサイクル券の買い方","家電リサイクル券の買い方（郵便局）と指定引取場所への持ち込み",
