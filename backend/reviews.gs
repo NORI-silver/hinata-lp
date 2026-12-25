@@ -20,6 +20,23 @@ var CHAINS = ['セカンドストリート', 'ハードオフ', 'トレジャー
 // 検索で出た店がそのチェーンかを店名で確かめる（別の店・個人店を出さないため。AGENTS.md）
 var CHAIN_RE = [/セカンドストリート|2nd ?STREET|セカスト/i, /ハードオフ|HARD ?OFF/i, /トレジャー ?ファクトリー|トレファク|TREASURE ?FACTORY/i];
 
+// 市区のキー → 検索に使う市区名。上の AREAS に無いときは、サイトの reviews.js の AREAS を読む（6時間おぼえる）。
+// これで、地域記事を足してもこのスクリプトを貼り直さなくてよい（2026-12-25）。
+var AREAS_URL = 'https://hinata.shiokonbu.com/reviews.js';
+function area_(city) {
+  if (!/^[a-z]{2,30}$/.test(city)) return '';
+  if (Object.prototype.hasOwnProperty.call(AREAS, city)) return AREAS[city];
+  var cache = CacheService.getScriptCache(), hit = cache.get('AREAS_SITE'), map = hit ? JSON.parse(hit) : null;
+  if (!map) {
+    map = {};
+    var res = UrlFetchApp.fetch(AREAS_URL, {muteHttpExceptions:true});
+    var m = res.getResponseCode() === 200 && res.getContentText('UTF-8').match(/var AREAS = \{([^}]*)\}/);
+    if (m) m[1].replace(/([a-z]+):"([^"]+)"/g, function(_, k, v) { map[k] = v; });
+    cache.put('AREAS_SITE', JSON.stringify(map), m ? 21600 : 300); // 読めなかったときは5分後にもう一度
+  }
+  return Object.prototype.hasOwnProperty.call(map, city) ? map[city] : '';
+}
+
 function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
@@ -38,7 +55,7 @@ function json_(o) {
 
 // 市区の買取チェーン（最寄りの1店ずつ）の名前・住所・点数・件数
 function shops_(city) {
-  if (!AREAS[city]) return {ok:false, error:'unknown'};
+  if (!area_(city)) return {ok:false, error:'unknown'};
   var list = CHAINS.map(function(_, i) {
     var v = place_(city, i, 'displayName,formattedAddress,rating,userRatingCount');
     if (!v) return null;
@@ -49,7 +66,7 @@ function shops_(city) {
 
 // 口コミ本文（地図サービスが関連度の高い順に返す最大5件）
 function reviews_(city, chain) {
-  if (!AREAS[city] || !(chain >= 0 && chain < CHAINS.length)) return {ok:false, error:'unknown'};
+  if (!area_(city) || !(chain >= 0 && chain < CHAINS.length)) return {ok:false, error:'unknown'};
   var v = place_(city, chain, 'rating,userRatingCount,reviews,googleMapsUri');
   if (!v) return {ok:false, error:'unavailable'};
   return {ok:true, rating:v.rating || 0, count:Number(v.userRatingCount) || 0, mapsUrl:v.googleMapsUri || '', reviews:(v.reviews || []).slice(0, 5).map(function(x) {
@@ -62,7 +79,7 @@ function reviews_(city, chain) {
 function place_(city, chain, fields) {
   var props = PropertiesService.getScriptProperties(), apiKey = props.getProperty('PLACES_API_KEY');
   if (!apiKey) return null;
-  var query = CHAINS[chain] + ' ' + AREAS[city], idKey = 'PID2_' + city + '_' + chain;
+  var query = CHAINS[chain] + ' ' + area_(city), idKey = 'PID2_' + city + '_' + chain;
   var placeId = props.getProperty(idKey);
   if (placeId === 'none') return null;
   if (!placeId) {
