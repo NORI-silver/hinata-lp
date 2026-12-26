@@ -159,7 +159,12 @@ def _title(k):
     if k in NOFEE: return f"{n}の粗大ごみの出し方｜持ち込み・申込・受付センター・家電"
     if has_c: return f"{n}の粗大ごみの出し方｜料金・持ち込み・申込・受付センター"
     return f"{n}の粗大ごみの出し方｜料金・持ち込み・申込・家電・買取"
-for _k in list(C): C[_k]=(C[_k][0],_title(_k),C[_k][2])
+# 申し込みの要らない市（記事のポイントが「申し込み：要らない／案内なし」）は、題名に「申込」を入れない（実態と違うため。2026-12-26）
+NOAPPLY={"fujimino","fujinomiya","habikino","hakusan","hatsukaichi","higashihiroshima","hirosaki","isahaya","kakamigahara","kirishima","nobeoka","tajimi","yonago"}
+def _title2(k):
+    t=_title(k)
+    return t.replace("・申込","・出す日") if k in NOAPPLY else t
+for _k in list(C): C[_k]=(C[_k][0],_title2(_k),C[_k][2])
 # 地域ごとのタイトル・説明（記事を厚くした地域だけ。その地域ならではの事実を1つ入れる。料金の数字は入れない）
 TITLE={
  "kiyose":"清瀬市の粗大ごみの出し方｜料金表・スプリング入り・持ち込み",
@@ -537,9 +542,8 @@ for k,(name,title,desc) in C.items():
     <p>まだ使える家具や家電は、処分代がかからず値段がつくこともあるので、出張査定・キャンセル無料をはっきり書いているチェーンの買取店に見てもらい、値段がつかなければ断って{name}の粗大ごみに切り替えます（どのお店とも提携していません）。</p>
     <div class="shops" data-city="{k}" data-name="{name}"><p>セカンドストリート、ハードオフ・オフハウス、トレジャーファクトリーなどの買取チェーンが出張買取をしています。</p></div>
 '''
-    # 診断ツールの CITIES にある市区だけ、その市区を選んだ状態で開く（/?city=key）
-    if k in DIAG: cta_href,cta_go=f"/?city={k}",f"{name}で出し方を診断する"
-    else: cta_href,cta_go="/","無料で診断する"
+    # 2026-12-26 から、data/areas.js にある地域（記事のある市区はすべて）も ?city= で選んだ状態で開く（index.html が AREAS から引き継ぐ）
+    cta_href,cta_go=f"/?city={k}",f"{name}で出し方を診断する"
     others=NEAR[k]
     rel_h="近くの地域の粗大ごみ" if NEARALL[k] else "近くの地域・同じ地方の粗大ごみ"
     tail=f'''  </article>

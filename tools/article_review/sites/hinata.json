@@ -6,7 +6,7 @@
  "report_dir": "docs/article-review",
  "log": "docs/seo-log.md",
  "source": {"type": "local", "root": ".", "include": ["guide/*/index.html", "guide/item/*/index.html"]},
- "edit_where": "地域記事の本文は tools/guide/city/<key>.html、title・description・確認日は tools/guide/meta/<key>.json（最初の13地域は tools/guide/gencity.py）。直したら tools/guide/README.md の順にスクリプトを実行して guide/ を作り直す。guide/*/index.html を手で直さない",
+ "edit_where": "地域記事の本文は tools/guide/city/<key>.html、description・確認日は tools/guide/meta/<key>.json（最初の13地域は tools/guide/gencity.py）。title は meta の値ではなく gencity.py の _title（型）か TITLE（地域ごとの上書き）で決まる。直したら tools/guide/README.md の順にスクリプトを実行して guide/ を作り直す。guide/*/index.html を手で直さない",
  "rules": ["AGENTS.md", "docs/seo-playbook.md", "tools/guide/README.md"],
  "keywords": "docs/keywords.md",
  "priority_table": "docs/keywords.md",
