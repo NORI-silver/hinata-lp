@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-26",
- "total": 792710,
+ "generated": "2026-12-28",
+ "total": 794210,
  "gsc": false,
  "agents": [
   {
    "id": "tokyo-west",
    "label": "東京23区・西（練馬・世田谷・杉並・板橋ほか）",
    "score": 117670,
-   "share": 0.1484,
+   "share": 0.1482,
    "areas": 7,
    "tiers": {
     "A": [
@@ -27,7 +27,7 @@
    "id": "tokyo-central",
    "label": "東京23区・都心と南（大田・品川・江東・新宿・港ほか）",
    "score": 105730,
-   "share": 0.1334,
+   "share": 0.1331,
    "areas": 9,
    "tiers": {
     "A": [
@@ -50,7 +50,7 @@
    "id": "tokyo-east",
    "label": "東京23区・東（江戸川・足立・葛飾・墨田・台東・文京・荒川）",
    "score": 85120,
-   "share": 0.1074,
+   "share": 0.1072,
    "areas": 7,
    "tiers": {
     "A": [
@@ -71,7 +71,7 @@
    "id": "kanagawa",
    "label": "神奈川（横浜・川崎・相模原ほか）",
    "score": 115180,
-   "share": 0.1453,
+   "share": 0.145,
    "areas": 15,
    "tiers": {
     "A": [
@@ -100,9 +100,9 @@
   {
    "id": "shutoken",
    "label": "埼玉・千葉・東京多摩・北関東",
-   "score": 114420,
-   "share": 0.1443,
-   "areas": 82,
+   "score": 115420,
+   "share": 0.1453,
+   "areas": 84,
    "tiers": {
     "A": [
      "chiba",
@@ -138,6 +138,7 @@
      "fujimi",
      "fujimino",
      "fukaya",
+     "fussa",
      "higashikurume",
      "higashimurayama",
      "higashiyamato",
@@ -186,6 +187,7 @@
      "wako",
      "warabi",
      "yachiyo",
+     "yoshikawa",
      "kasukabe",
      "mito",
      "takasaki",
@@ -198,7 +200,7 @@
    "id": "kansai",
    "label": "関西（大阪・堺・神戸・京都ほか）",
    "score": 103890,
-   "share": 0.1311,
+   "share": 0.1308,
    "areas": 46,
    "tiers": {
     "A": [
@@ -258,9 +260,9 @@
   {
    "id": "chiho",
    "label": "名古屋・福岡・仙台ほか地方（北海道・東北・中部・中国・四国・九州・沖縄）",
-   "score": 150700,
-   "share": 0.1901,
-   "areas": 129,
+   "score": 151200,
+   "share": 0.1904,
+   "areas": 130,
    "tiers": {
     "A": [
      "nagoya",
@@ -330,6 +332,7 @@
      "kirishima",
      "kitami",
      "kitanagoya",
+     "kiyosu",
      "kofu",
      "komaki",
      "komatsu",
@@ -2606,6 +2609,16 @@
    "top": []
   },
   {
+   "key": "fussa",
+   "name": "福生市",
+   "agent": "shutoken",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
    "key": "ginowan",
    "name": "宜野湾市",
    "agent": "chiho",
@@ -3239,6 +3252,16 @@
    "key": "kiyose",
    "name": "清瀬市",
    "agent": "shutoken",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
+   "key": "kiyosu",
+   "name": "清須市",
+   "agent": "chiho",
    "kw_volume": 0,
    "gsc_impressions": null,
    "score": 500,
@@ -4189,6 +4212,16 @@
    "key": "yonago",
    "name": "米子市",
    "agent": "chiho",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
+   "key": "yoshikawa",
+   "name": "吉川市",
+   "agent": "shutoken",
    "kw_volume": 0,
    "gsc_impressions": null,
    "score": 500,
