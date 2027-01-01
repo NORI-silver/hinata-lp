@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-28",
- "total": 794210,
+ "generated": "2027-01-01",
+ "total": 796710,
  "gsc": false,
  "agents": [
   {
    "id": "tokyo-west",
    "label": "東京23区・西（練馬・世田谷・杉並・板橋ほか）",
    "score": 117670,
-   "share": 0.1482,
+   "share": 0.1477,
    "areas": 7,
    "tiers": {
     "A": [
@@ -27,7 +27,7 @@
    "id": "tokyo-central",
    "label": "東京23区・都心と南（大田・品川・江東・新宿・港ほか）",
    "score": 105730,
-   "share": 0.1331,
+   "share": 0.1327,
    "areas": 9,
    "tiers": {
     "A": [
@@ -50,7 +50,7 @@
    "id": "tokyo-east",
    "label": "東京23区・東（江戸川・足立・葛飾・墨田・台東・文京・荒川）",
    "score": 85120,
-   "share": 0.1072,
+   "share": 0.1068,
    "areas": 7,
    "tiers": {
     "A": [
@@ -70,9 +70,9 @@
   {
    "id": "kanagawa",
    "label": "神奈川（横浜・川崎・相模原ほか）",
-   "score": 115180,
-   "share": 0.145,
-   "areas": 15,
+   "score": 115680,
+   "share": 0.1452,
+   "areas": 16,
    "tiers": {
     "A": [
      "yokohama",
@@ -87,6 +87,7 @@
      "atsugi",
      "yokosuka",
      "hiratsuka",
+     "ayase",
      "ebina",
      "hadano",
      "isehara",
@@ -100,9 +101,9 @@
   {
    "id": "shutoken",
    "label": "埼玉・千葉・東京多摩・北関東",
-   "score": 115420,
-   "share": 0.1453,
-   "areas": 84,
+   "score": 116420,
+   "share": 0.1461,
+   "areas": 86,
    "tiers": {
     "A": [
      "chiba",
@@ -165,6 +166,7 @@
      "kumagaya",
      "kunitachi",
      "misato",
+     "musashimurayama",
      "nagareyama",
      "narashino",
      "narita",
@@ -187,6 +189,7 @@
      "wako",
      "warabi",
      "yachiyo",
+     "yashio",
      "yoshikawa",
      "kasukabe",
      "mito",
@@ -199,9 +202,9 @@
   {
    "id": "kansai",
    "label": "関西（大阪・堺・神戸・京都ほか）",
-   "score": 103890,
-   "share": 0.1308,
-   "areas": 46,
+   "score": 104390,
+   "share": 0.131,
+   "areas": 47,
    "tiers": {
     "A": [
      "osaka",
@@ -249,6 +252,7 @@
      "nagahama",
      "neyagawa",
      "sanda",
+     "shijonawate",
      "takarazuka",
      "tondabayashi",
      "uji",
@@ -260,9 +264,9 @@
   {
    "id": "chiho",
    "label": "名古屋・福岡・仙台ほか地方（北海道・東北・中部・中国・四国・九州・沖縄）",
-   "score": 151200,
+   "score": 151700,
    "share": 0.1904,
-   "areas": 130,
+   "areas": 131,
    "tiers": {
     "A": [
      "nagoya",
@@ -312,6 +316,7 @@
      "hirosaki",
      "hofu",
      "ichinoseki",
+     "iizuka",
      "imabari",
      "inazawa",
      "isahaya",
@@ -2489,6 +2494,16 @@
    "top": []
   },
   {
+   "key": "ayase",
+   "name": "綾瀬市",
+   "agent": "kanagawa",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
    "key": "beppu",
    "name": "別府市",
    "agent": "chiho",
@@ -2821,6 +2836,16 @@
   {
    "key": "ichinoseki",
    "name": "一関市",
+   "agent": "chiho",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
+   "key": "iizuka",
+   "name": "飯塚市",
    "agent": "chiho",
    "kw_volume": 0,
    "gsc_impressions": null,
@@ -3539,6 +3564,16 @@
    "top": []
   },
   {
+   "key": "musashimurayama",
+   "name": "武蔵村山市",
+   "agent": "shutoken",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
    "key": "nagahama",
    "name": "長浜市",
    "agent": "kansai",
@@ -3889,6 +3924,16 @@
    "top": []
   },
   {
+   "key": "shijonawate",
+   "name": "四條畷市",
+   "agent": "kansai",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
    "key": "shiki",
    "name": "志木市",
    "agent": "shutoken",
@@ -4192,6 +4237,16 @@
    "key": "yao",
    "name": "八尾市",
    "agent": "kansai",
+   "kw_volume": 0,
+   "gsc_impressions": null,
+   "score": 500,
+   "tier": "C",
+   "top": []
+  },
+  {
+   "key": "yashio",
+   "name": "八潮市",
+   "agent": "shutoken",
    "kw_volume": 0,
    "gsc_impressions": null,
    "score": 500,

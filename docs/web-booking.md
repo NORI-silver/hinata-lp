@@ -22,6 +22,7 @@
 | [足利市](/guide/ashikaga/) | △ 条件つき | https://lgpos.task-asp.net/cu/092029/ea/residents/procedures/apply/1baa7a95-ace3-4d29-9130-ec74f38369fc/start | task-asp.net（フォーム） |  | オンライン申請システムの利用者登録が必要 |
 | [芦屋市](/guide/ashiya/) | × 電話など | — | — |  | 申し込みは電話のみ（ファクスで仮申し込み） |
 | [厚木市](/guide/atsugi/) | ◯ だれでも | https://www.sodai-atsugi.jp/eco/view/atsugi/top.html | /eco/view/ 形式 |  |  |
+| [綾瀬市](/guide/ayase/) | ◯ だれでも | https://logoform.jp/form/joWK/235264 | logoform.jp（フォーム） |  |  |
 | [別府市](/guide/beppu/) | ◯ だれでも | https://www.city.beppu.oita.jp/seikatu/kankyou_gomi/g_siwake/sodai.html | 独自 |  | 電子申請（申込フォームは市の粗大ごみのページから） |
 | [文京区](/guide/bunkyo/) | ◯ だれでも | https://ecolife.e-tumo.jp/sodai-bunkyo-tokyo-u/ | e-tumo.jp |  |  |
 | [千葉市](/guide/chiba/) | ◯ だれでも | https://www.sodai-web.jp/chiba/index.html | sodai-web.jp |  |  |
@@ -80,6 +81,7 @@
 | [市川市](/guide/ichikawa/) | ◯ だれでも | https://ichikawa-seiso.com/ichikawa/home/ | 独自 |  |  |
 | [一宮市](/guide/ichinomiya/) | △ 条件つき | https://logoform.jp/form/Z3LR/325058 | logoform.jp（フォーム） |  | インターネットで申し込めるのは一部の品目だけ。一覧にない物は電話 |
 | [一関市](/guide/ichinoseki/) | × 電話など | — | — |  | 市の粗大ごみ収集なし。地域ごとに決まった清掃センターへ持ち込むか許可業者へ |
+| [飯塚市](/guide/iizuka/) | × 電話など | — | — |  | 申し込みは地区ごとの担当業者へ電話。飯塚地区の5つの業者は記事の表に |
 | [池田市](/guide/ikeda/) | × 電話など | — | — |  | 申し込みが要るかは業務センターに確認 |
 | [生駒市](/guide/ikoma/) | △ 条件つき | https://www.ogomi-ikoma.jp/eco/view/ikoma/top.html | /eco/view/ 形式 |  | インターネット受付は、初回に電話で登録した人だけ。初めての人・出す場所を変える人は電話で（大型ごみ受付センター） |
 | [今治市](/guide/imabari/) | × 電話など | — | — |  | 申し込みは電話のみ（地区ごとの申込期間） |
@@ -182,6 +184,7 @@
 | [宮崎市](/guide/miyazaki/) | △ 条件つき | https://logoform.jp/form/HxnK/10590 | logoform.jp（フォーム） |  | 受付フォームを送ったあと市から電話があり、そこで受付完了（数日かかることがあります） |
 | [守口市](/guide/moriguchi/) | △ 条件つき | https://www.eg-resource.jp/moriguchi/web | eg-resource.jp |  | 先に一度コールセンターに電話で申し込み、出す場所を登録した人だけ |
 | [盛岡市](/guide/morioka/) | × 電話など | — | — |  | 申し込みは電話だけ（1回3点まで） |
+| [武蔵村山市](/guide/musashimurayama/) | ◯ だれでも | https://logoform.jp/form/tJJz/434159 | logoform.jp（フォーム） |  |  |
 | [武蔵野市](/guide/musashino/) | ◯ だれでも | https://www2.sodai-web.jp/musashino/index.html | sodai-web.jp |  |  |
 | [長浜市](/guide/nagahama/) | × 電話など | https://www.kohoku-kouiki.jp/shimin/sodai_tairyou.html | 独自 |  | 年2回の集積所収集は申し込み不要。戸別収集は電話 |
 | [長野市](/guide/nagano/) | × 電話など | — | — |  | 申し込みの制度はありません。小さい物はシールを貼って集積所へ、大きい物は資源再生センターへ持ち込み |
@@ -242,6 +245,7 @@
 | [世田谷区](/guide/setagaya/) | ◯ だれでも | https://www.sodai-setagaya.jp/ | /eco/view/ 形式 |  |  |
 | [瀬戸市](/guide/seto/) | ◯ だれでも | https://www.setogomi.com/ | 独自 |  |  |
 | [渋谷区](/guide/shibuya/) | ◯ だれでも | https://p1.govtech-express.com/webui/1496310592?survey=a0OIj000000M4WMMA0 | govtech-express.com（フォーム） |  |  |
+| [四條畷市](/guide/shijonawate/) | △ 条件つき | https://www.sodai.city.shijonawate.lg.jp/ | 独自 |  | インターネット受付は、電話で申し込んだことがある人だけ。初めての人・住所や電話番号が変わった人は電話で |
 | [志木市](/guide/shiki/) | ◯ だれでも | https://www.city.shiki.lg.jp/soshiki/16/1215.html | 独自 |  |  |
 | [下関市](/guide/shimonoseki/) | ◯ だれでも | https://www.eco.city.shimonoseki.yamaguchi.jp/www2/pc/index.html | 独自 |  |  |
 | [品川区](/guide/shinagawa/) | ◯ だれでも | https://shinagawa-sodai.com/items | 独自 |  |  |
@@ -297,6 +301,7 @@
 | [山口市](/guide/yamaguchi/) | ◯ だれでも | https://sodai-sys.jp/yamaguchi/users/ | 独自 |  | ネットはカードかPayPay払いのみ |
 | [大和市](/guide/yamato/) | △ 条件つき | https://dshinsei.e-kanagawa.lg.jp/142131-u/offer/offerList_detail?tempSeq=101381<br>https://dshinsei.e-kanagawa.lg.jp/142131-u/offer/offerList_detail?tempSeq=133707 | 独自 |  | インターネット（神奈川県の電子申請）は、市の「電子申請対象品一覧」に載っている品目だけ。ほかは電話で |
 | [八尾市](/guide/yao/) | △ 条件つき | https://yao.sodai-web.jp/yao/index.html | sodai-web.jp | 要 | メールアドレスが必要。大きい物・重い物・一覧にない品目は電話 |
+| [八潮市](/guide/yashio/) | × 電話など | — | — |  |  |
 | [八代市](/guide/yatsushiro/) | × 電話など | — | — |  | 市の粗大ごみ収集なし。エコエイトやつしろへ持ち込み（平日・土曜午前、予約不要）か許可業者へ |
 | [四日市市](/guide/yokkaichi/) | × 電話など | — | — |  | 申し込みは電話だけ |
 | [横浜市](/guide/yokohama/) | ◯ だれでも | https://www.sodai.city.yokohama.lg.jp/eco/view/yokohama/top.html | /eco/view/ 形式 |  |  |
@@ -305,12 +310,12 @@
 | [吉川市](/guide/yoshikawa/) | × 電話など | — | — |  |  |
 | [座間市](/guide/zama/) | ◯ だれでも | https://page.line.me/810zmawg?openQrModal=true<br>https://www.city.zama.kanagawa.jp/shisei/koho/hashin/1005094.html | 独自 |  | 市のLINE公式アカウントから |
 
-合計: ◯ だれでも 152、△ 条件つき 45、× 電話など 101
+合計: ◯ だれでも 154、△ 条件つき 46、× 電話など 103
 
 ## 予約サイトの形ごと（ウェブ予約できる地域）
 
-- 独自（100）：我孫子市・明石市・昭島市・秋田市・安城市・旭川市・別府市・茅ヶ崎市・筑紫野市・調布市・大東市・海老名市・富士見市・藤沢市・福井市・福岡市・船橋市・秦野市・浜松市・東村山市・東近江市・東大和市・彦根市・枚方市・広島市・市川市・稲城市・入間市・伊勢原市・伊丹市・いわき市・岩国市・磐田市・門真市・鹿児島市・加古川市・鎌倉市・金沢市・刈谷市・柏市・春日井市・川崎市・加須市・清瀬市・清須市・小平市・国分寺市・小牧市・越谷市・久喜市・久留米市・草津市・釧路市・桑名市・町田市・松原市・松江市・水戸市・流山市・那覇市・奈良市・習志野市・練馬区・新潟市・新居浜市・西宮市・日進市・帯広市・小田原市・大垣市・岡山市・岡崎市・青梅市・大田区・西条市・さいたま市・坂戸市・札幌市・佐世保市・瀬戸市・志木市・下関市・品川区・新宿区・静岡市・周南市・草加市・立川市・戸田市・取手市・鳥取市・宇部市・浦安市・和歌山市・蕨市・山形市・山口市・大和市・横須賀市・座間市
-- logoform.jp（フォーム）（28）：会津若松市・福島市・福生市・半田市・東久留米市・日野市・一宮市・稲沢市・伊勢市・亀岡市・唐津市・北名古屋市・小金井市・狛江市・国立市・松本市・三島市・宮崎市・西東京市・沖縄市・小山市・狭山市・高松市・多摩市・東海市・土浦市・浦添市・うるま市
+- 独自（101）：我孫子市・明石市・昭島市・秋田市・安城市・旭川市・別府市・茅ヶ崎市・筑紫野市・調布市・大東市・海老名市・富士見市・藤沢市・福井市・福岡市・船橋市・秦野市・浜松市・東村山市・東近江市・東大和市・彦根市・枚方市・広島市・市川市・稲城市・入間市・伊勢原市・伊丹市・いわき市・岩国市・磐田市・門真市・鹿児島市・加古川市・鎌倉市・金沢市・刈谷市・柏市・春日井市・川崎市・加須市・清瀬市・清須市・小平市・国分寺市・小牧市・越谷市・久喜市・久留米市・草津市・釧路市・桑名市・町田市・松原市・松江市・水戸市・流山市・那覇市・奈良市・習志野市・練馬区・新潟市・新居浜市・西宮市・日進市・帯広市・小田原市・大垣市・岡山市・岡崎市・青梅市・大田区・西条市・さいたま市・坂戸市・札幌市・佐世保市・瀬戸市・四條畷市・志木市・下関市・品川区・新宿区・静岡市・周南市・草加市・立川市・戸田市・取手市・鳥取市・宇部市・浦安市・和歌山市・蕨市・山形市・山口市・大和市・横須賀市・座間市
+- logoform.jp（フォーム）（30）：会津若松市・綾瀬市・福島市・福生市・半田市・東久留米市・日野市・一宮市・稲沢市・伊勢市・亀岡市・唐津市・北名古屋市・小金井市・狛江市・国立市・松本市・三島市・宮崎市・武蔵村山市・西東京市・沖縄市・小山市・狭山市・高松市・多摩市・東海市・土浦市・浦添市・うるま市
 - e-tumo.jp（22）：足立区・上尾市・朝霞市・文京区・千代田区・中央区・江戸川区・ひたちなか市・板橋区・川西市・北区・前橋市・松山市・港区・長岡市・新座市・大阪市・杉並区・台東区・所沢市・豊島区・和光市
 - /eco/view/ 形式（20）：尼崎市・厚木市・八王子市・東大阪市・生駒市・交野市・川口市・北九州市・神戸市・倉敷市・長崎市・名古屋市・佐賀市・仙台市・世田谷区・宝塚市・徳島市・豊橋市・つくば市・横浜市
 - sodai-web.jp（11）：荒川区・千葉市・葛飾区・江東区・目黒区・三鷹市・武蔵野市・中野区・相模原市・墨田区・八尾市
