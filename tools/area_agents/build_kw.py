@@ -6,7 +6,7 @@
 出力: tools/area_agents/kw_area.json
   {key: {"name": 横浜市, "volume": 地域名を含む粗大ごみ系の語の合計, "top": [[語, 月間], ...]}}
 地域の一覧は guide/<key>/index.html の title（「〇〇市の…」）から取る。
-CSV は Nori さんの Mac ~/Downloads/hinata-kw-*.csv（キーワードプランナー 2026-10-31取得）。
+CSV は 運営者の Mac ~/Downloads/hinata-kw-*.csv（キーワードプランナー 2026-10-31取得）。
 """
 import json, re, sys, glob, os
 

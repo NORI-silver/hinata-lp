@@ -2,7 +2,7 @@
 
 Claude・Codex・ほかのAIが、サイトの記事を **7つの観点** でチェックし、直すための手順です。
 サイトごとの違い（記事の場所・ルール・キーワード・必要な情報）は `sites/<site>.json` に書き、この手順には書きません。
-2026-10-31 Nori さんの依頼で作成。hinata.shiokonbu.com・shiokonbu.com・pet.shiokonbu.com で使う前提です。
+2026-10-31 運営者の依頼で作成。hinata.shiokonbu.com・shiokonbu.com・pet.shiokonbu.com で使う前提です。
 
 ## 7つの観点
 

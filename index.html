@@ -748,7 +748,7 @@ function placeBox(rs,j){
   const app=rs.some(it=>it.cat==="app");
   return `<div class="place"><h3 class="sh">まとめ：どこに何を頼めるか<small>◎＝おすすめ　○＝ここでも出せる</small></h3><table class="ctbl ptbl"><tbody>${rows.map(([,g])=>`<tr><th>${g.name}</th><td>${g.rec.map(t=>`<span class="pi rec">◎ ${t}</span>`).join("")}${g.ok.map(t=>`<span class="pi">○ ${t}</span>`).join("")}</td></tr>`).join("")}</tbody></table>${app?`<p class="fq-s">エアコン・テレビ・冷蔵庫（冷凍庫）・洗濯機（衣類乾燥機）の家電4品目は、法律でどの市区町村も粗大ごみとして回収しません</p>`:""}</div>`;
 }
-// はじめての人の疑問に、入力に合わせて順に答える（Nori 2026-11-01 のユーザー像）
+// はじめての人の疑問に、入力に合わせて順に答える（運営者 2026-11-01 のユーザー像）
 const SCAMSRC="https://www.kokusen.go.jp/news/data/n-20221102_1.html";
 function faqBox(rs,j,part){
   const E=t=>esc(t),apps=rs.filter(it=>it.cat==="app"),late=j.d<j.lead,to=AREAS[A.to],yen1=v=>"¥"+v.toLocaleString("ja-JP");
